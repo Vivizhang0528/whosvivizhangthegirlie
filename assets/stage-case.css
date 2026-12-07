@@ -1,0 +1,16 @@
+.stage-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.stage-card-button { display: block; padding: 0; border: 0; background: #0a0a0a; width: 100%; position: relative; }
+.stage-card-button span { position: absolute; inset: auto 16px 16px auto; padding: 10px 16px; color: white; background: #194e9d; }
+.stage-entry { margin-top: 18px; }
+.stage-select { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.stage-select button { display: flex; align-items: center; gap: 16px; padding: 8px; text-align: left; background: white; border: 2px solid var(--line); color: var(--blue); }
+.stage-select button[aria-pressed="true"] { border-color: var(--blue); }
+.stage-select img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; }
+.stage-select small { display: block; margin-top: 8px; font-size: 12px; }
+.stage-dialog video { display: block; width: 100%; max-height: 65dvh; aspect-ratio: 16 / 9; background: black; }
+.stage-direct { text-decoration: underline; }
+@media (max-width: 600px) {
+  .stage-select { gap: 8px; }
+  .stage-select button { display: block; }
+  .stage-select img { width: 100%; margin-bottom: 8px; }
+}

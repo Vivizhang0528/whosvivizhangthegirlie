@@ -1,0 +1,3 @@
+.river-photo { display: block; width: 100%; height: min(58dvh, 600px); object-fit: contain; background: white; }
+.river-original { color: var(--blue); text-decoration: underline; }
+.river-entry .sheet0-preview img { object-fit: cover; }
