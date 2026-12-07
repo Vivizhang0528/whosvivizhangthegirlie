@@ -1,422 +1,3311 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vivi Zhang · 张文维</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <title>Vivi Zhang | Global Marketing & Brand Communication</title>
+  <meta name="description" content="Vivi Zhang — Global Marketing, Brand Communication, GTM and AI Growth Portfolio." />
+
+  <!-- 分享卡片 -->
+  <meta property="og:title" content="Vivi Zhang | Global Marketing & Brand Communication" />
+  <meta property="og:description" content="Product Hunt #1 · 600 Upvotes · 2,100+ Contents · 10K+ Weekly Growth" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/vivi-portrait.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23194e9d'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial' font-size='72' font-weight='900' fill='white'%3EV%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="assets/surveys.css">
+  <style>
+    :root {
+      --blue: #194e9d;
+      --blue-dark: #123b79;
+      --blue-light: #2e6fca;
+      --paper: #efefed;
+      --paper-dark: #e6e6e2;
+      --white: #ffffff;
+      --ink: #162238;
+      --muted: #617087;
+      --line: rgba(22, 34, 56, 0.16);
+
+      --display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --body: "Source Sans 3", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+      --label: "Source Sans 3", "Noto Sans SC", "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 74px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ========================================================
+       NAVIGATION
+    ======================================================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      width: 100%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(20px, 4vw, 66px);
+      background: rgba(239, 239, 237, 0.9);
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(12px);
+      transition: 0.25s ease;
+    }
+
+    .nav.scrolled {
+      border-color: var(--line);
+    }
+
+    .nav-inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-links,
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 32px);
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--blue);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .tool-btn {
+      min-width: 36px;
+      height: 32px;
+      padding: 0 10px;
+      color: var(--blue);
+      background: transparent;
+      border: 1px solid rgba(25, 78, 157, 0.35);
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      color: white;
+      background: var(--blue);
+    }
+
+    .resume-btn {
+      color: white;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .resume-btn:hover {
+      color: var(--blue);
+      background: transparent;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    /* ========================================================
+       HERO
+       使用用户上传的合成主视觉，文字仍可单独编辑
+    ======================================================== */
+    .home-about-flow {
+      position: relative;
+      isolation: isolate;
+      background: var(--white);
+    }
+
+    .hero {
+      --hero-backdrop-opacity: 1;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: var(--paper);
+      opacity: var(--hero-backdrop-opacity);
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .hero.is-open {
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 54%) minmax(0, 46%);
+      align-items: center;
+      padding: 96px clamp(24px, 4.4vw, 68px) 72px;
+    }
+
+    /* 左侧文字 */
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      will-change: transform, opacity;
+    }
+
+    .hero-title {
+      width: 112%;
+      margin: 0;
+      color: var(--blue);
+      font-family: var(--display);
+      font-size: clamp(104px, 15.2vw, 248px);
+      font-weight: 600;
+      line-height: 0.86;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+    }
+
+    .hero-subtitle {
+      max-width: 370px;
+      margin: 40px 0 14px;
+      color: var(--blue);
+      font-family: var(--label);
+      font-size: clamp(13px, 1.25vw, 17px);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-description {
+      max-width: 340px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--label);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .hero-line {
+      width: 52px;
+      height: 3px;
+      margin-top: 22px;
+      background: var(--blue);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      left: 0;
+      bottom: -76px;
+      color: var(--blue);
+      font-family: var(--label);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .hero-scroll span {
+      display: block;
+      margin-top: 6px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    /* 用户上传的合成主视觉 */
+    .hero-artboard {
+      position: absolute;
+      inset: 100px 0 42px 36%;
+      z-index: 6;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .hero-art {
+      position: absolute;
+      right: -1vw;
+      bottom: 0;
+      width: min(94.5vw, 1350px, calc((100svh - 125px) * 1.3724));
+      height: auto;
+      max-width: none;
+      mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201043%20760%22%3E%3Cpath%20fill%3D%22white%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%20455L84%20435L94%20453L294%20422Q318%20395%20322%20319Q320%20267%20344%20215Q384%20117%20451%2059Q506%205%20562%206Q585%204%20604%2013Q654%207%20702%2036Q747%2067%20763%20130Q777%20187%20780%20250L794%20326L816%20328L859%20344L857%20380L875%20389L1043%20406L1031%20589L1043%20594L1032%20610L1011%20621L915%20644L916%20676L744%20731L665%20739L559%20752L542%20749L558%20736L267%20727L208%20722L184%20700L179%20673L46%20679L21%20500L0%20491Z%20M802%20348L823%20347L846%20355L846%20372L809%20371Z%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+      user-select: none;
+    }
+
+    /* 可编辑手写字 */
+    .hello-note {
+      position: absolute;
+      z-index: 2;
+      top: 18%;
+      right: 4%;
+      color: var(--blue);
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(32px, 3.2vw, 54px);
+      line-height: 1;
+      text-align: center;
+      transform: rotate(-8deg);
+    }
+
+    .hero-school {
+      position: absolute;
+      right: clamp(24px, 4.4vw, 68px);
+      bottom: 24px;
+      z-index: 11;
+      color: var(--muted);
+      font-family: var(--label);
+      font-size: 10px;
+      text-align: right;
+    }
+
+    /* 战绩条 */
+    .achievement-stage {
+      margin: 64px 0 0;
+    }
+
+    .achievement-strip {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0;
+      color: white;
+      background: var(--blue);
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 12px 14px 0 rgba(25, 78, 157, 0.15);
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      transform: translateY(24px);
+      transition:
+        clip-path 0.95s cubic-bezier(.22, 1, .36, 1),
+        opacity 0.35s ease,
+        transform 0.8s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .achievement-strip.is-visible {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
+    }
+
+    .achievement {
+      min-height: 102px;
+      padding: 16px;
+      border-right: 1px solid rgba(255,255,255,.15);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .achievement-strip.is-visible .achievement {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .achievement-strip.is-visible .achievement:nth-child(1) {
+      transition-delay: 0.2s;
+    }
+
+    .achievement-strip.is-visible .achievement:nth-child(2) {
+      transition-delay: 0.29s;
+    }
+
+    .achievement-strip.is-visible .achievement:nth-child(3) {
+      transition-delay: 0.38s;
+    }
+
+    .achievement-strip.is-visible .achievement:nth-child(4) {
+      transition-delay: 0.47s;
+    }
+
+    .achievement:last-child {
+      border-right: 0;
+    }
+
+    .achievement-number {
+      display: block;
+      margin-bottom: 8px;
+      font-family: var(--label);
+      font-size: clamp(22px, 2.4vw, 37px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.08em;
+    }
+
+    .achievement-label {
+      display: block;
+      color: rgba(255,255,255,.83);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* ========================================================
+       ITERATION LOG
+    ======================================================== */
+    .iteration-bar {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      z-index: 70;
+      width: 52px;
+      transform: translateY(-50%);
+    }
+
+    .iteration-toggle {
+      width: 52px;
+      min-height: 142px;
+      padding: 10px 0;
+      color: white;
+      background: var(--blue);
+      border: 0;
+      font-family: var(--label);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .iteration-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 336px;
+      padding: 24px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: -12px 12px 30px rgba(0,0,0,.15);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(100%);
+      transition: 0.3s ease;
+    }
+
+    .iteration-bar.open .iteration-panel {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .iteration-panel h3 {
+      margin: 0;
+      color: var(--blue);
+      font-size: 21px;
+    }
+
+    .iteration-panel > p {
+      margin: 8px 0 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .iteration-item {
+      position: relative;
+      padding: 0 0 18px 20px;
+      border-left: 1px dashed rgba(25, 78, 157, 0.4);
+    }
+
+    .iteration-item::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: -5px;
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .iteration-date {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--blue);
+      font-family: var(--label);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .iteration-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    /* ========================================================
+       GENERAL SECTION STYLES
+    ======================================================== */
+    .section {
+      padding: 112px clamp(24px, 8vw, 132px);
+      scroll-margin-top: 72px;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-paper {
+      background: var(--paper);
+    }
+
+    .section-label {
+      display: block;
+      margin-bottom: 16px;
+      color: var(--blue);
+      font-family: var(--label);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      max-width: 900px;
+      margin: 0;
+      color: var(--blue);
+      font-family: var(--display);
+      font-size: clamp(46px, 6.4vw, 92px);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.07em;
+      text-transform: uppercase;
+    }
+
+    .section-intro {
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================================
+       ABOUT
+    ======================================================== */
+    #about {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      will-change: transform, opacity;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(40px, 8vw, 110px);
+      align-items: center;
+      margin-top: 56px;
+    }
+
+    .about-portrait-stage {
+      position: relative;
+      min-height: 555px;
+    }
+
+    .about-blue-shadow {
+      position: absolute;
+      top: 18px;
+      right: 4%;
+      width: 84%;
+      height: 510px;
+      background: var(--blue);
+      clip-path: polygon(18% 0, 94% 4%, 100% 93%, 8% 100%, 0 18%);
+      transform: translate(23px, 17px);
+    }
+
+    .about-portrait {
+      position: absolute;
+      top: 18px;
+      right: 4%;
+      width: 84%;
+      height: 510px;
+      overflow: hidden;
+      background: #d8dade;
+      clip-path: polygon(18% 0, 94% 4%, 100% 93%, 8% 100%, 0 18%);
+    }
+
+    .about-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .about-portrait::after {
+      content: "ORIGINAL COLOR / BLUE SHADOW";
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 8px;
+      color: white;
+      background: rgba(25,78,157,.92);
+      font-family: var(--label);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .about-heading {
+      margin: 0;
+      font-size: clamp(31px, 4vw, 52px);
+      line-height: 1.1;
+    }
+
+    .about-keywords {
+      margin: 24px 0;
+      color: var(--blue);
+      font-family: var(--display);
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .about-copy {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.95;
+    }
+
+    .tags,
+    .card-tags,
+    .placeholder-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .tag,
+    .card-tags span,
+    .placeholder-tags span {
+      padding: 7px 9px;
+      color: var(--blue);
+      background: #edf4fc;
+      border: 1px solid #cbdff4;
+      font-family: var(--label);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ========================================================
+       EDUCATION
+    ======================================================== */
+    .edu-map-block,
+    .creative-roles {
+      margin-top: 56px;
+    }
+
+    .edu-map-wrap {
+      position: relative;
+      margin-top: 8px;
+      background: #f3eee5;
+      overflow: hidden;
+    }
+
+    .edu-map-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .edu-land {
+      fill: #e6d9c6;
+      stroke: #c9b59a;
+      stroke-width: 1.15;
+    }
+
+    .edu-route {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .edu-stop-dot {
+      fill: var(--blue);
+      stroke: #f3eee5;
+      stroke-width: 3;
+    }
+
+    #eduTraveler {
+      fill: #fff;
+      stroke: var(--blue);
+      stroke-width: 3;
+    }
+
+    .edu-pin {
+      position: absolute;
+      width: max-content;
+      max-width: 42%;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .edu-map-wrap.is-drawn .edu-pin.is-on,
+    .edu-map-wrap.is-complete .edu-pin {
+      opacity: 1;
+      transform: none;
+    }
+
+    .edu-pin[data-anchor="left"] {
+      transform: translate(-100%, -80%);
+      text-align: right;
+      padding-right: 14px;
+    }
+
+    .edu-map-wrap.is-drawn .edu-pin[data-anchor="left"].is-on,
+    .edu-map-wrap.is-complete .edu-pin[data-anchor="left"] {
+      transform: translate(-100%, -80%);
+    }
+
+    .edu-pin[data-anchor="right"] {
+      transform: translate(0, -40%);
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    .edu-map-wrap.is-drawn .edu-pin[data-anchor="right"].is-on,
+    .edu-map-wrap.is-complete .edu-pin[data-anchor="right"] {
+      transform: translate(0, -40%);
+    }
+
+    .edu-pin[data-anchor="below"] {
+      transform: translate(-50%, 8px);
+      text-align: center;
+    }
+
+    .edu-map-wrap.is-drawn .edu-pin[data-anchor="below"].is-on,
+    .edu-map-wrap.is-complete .edu-pin[data-anchor="below"] {
+      transform: translate(-50%, 8px);
+    }
+
+    .edu-pin .city {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(15px, 1.7vw, 22px);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .edu-pin .school {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-family: var(--body);
+      font-size: clamp(11px, 1.15vw, 14px);
+      line-height: 1.35;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .role-poster-art {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #122038;
+    }
+
+    .role-poster-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .role-speaker img { object-position: 58% 42%; }
+    .role-coordinator img { object-position: 50% 72%; }
+
+    .startup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .startup-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .startup-art {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #122038;
+    }
+
+    .startup-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .startup-card.is-coming .startup-art {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #f3ebe0;
+    }
+
+    .startup-brand {
+      color: #1f3d2a;
+      font-family: var(--display);
+      font-size: clamp(32px, 3vw, 44px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .startup-brand-sub {
+      color: #8a5a32;
+      font-family: var(--label);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .startup-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 4px 10px;
+      background: #1f3d2a;
+      color: #f3ebe0;
+      font-family: var(--label);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .startup-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+      padding: 22px 20px 24px;
+    }
+
+    .startup-kicker {
+      color: var(--blue);
+      font-family: var(--label);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .startup-body h3 {
+      margin: 0;
+      color: var(--blue);
+      font-family: var(--display);
+      font-size: clamp(24px, 2.2vw, 32px);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .startup-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .startup-desc {
+      margin: 6px 0 0;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .startup-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .startup-stats div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .startup-stats strong {
+      color: var(--blue);
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .startup-stats span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .role-singer img { object-position: 36% 40%; }
+
+    .role-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 24px 18px 18px;
+    }
+
+    .role-caption h3 {
+      margin: 0;
+      color: #fff;
+      font-family: var(--display);
+      font-size: clamp(20px, 2.1vw, 28px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* ========================================================
+       EXPERIENCE SLIDER
+    ======================================================== */
+    .experience-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .experience-heading .section-intro {
+      margin-bottom: 0;
+    }
+
+    .experience-controls {
+      display: flex;
+      flex-shrink: 0;
+      gap: 8px;
+      padding-bottom: 6px;
+    }
+
+    .exp-nav-btn {
+      width: 44px;
+      height: 44px;
+      color: var(--blue);
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 20px;
+      line-height: 1;
+      transition: 0.2s ease;
+    }
+
+    .exp-nav-btn:hover:not(:disabled) {
+      color: #fff;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .exp-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .experience-window {
+      position: relative;
+      overflow: hidden;
+      width: calc(100% + clamp(20px, 4vw, 66px));
+      margin-top: 36px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .experience-window.is-end {
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    .experience-window:not(.is-end) {
+      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 72px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 72px), transparent 100%);
+    }
+
+    .experience-window.is-dragging {
+      cursor: grabbing;
+    }
+
+    .experience-track {
+      display: flex;
+      gap: 18px;
+      will-change: transform;
+    }
+
+    .exp-poster {
+      flex: 0 0 clamp(260px, 31vw, 380px);
+      min-width: 0;
+    }
+
+    .exp-poster-art {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #122038;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .exp-poster-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .exp-poster.is-type .exp-poster-art {
+      background: linear-gradient(180deg, #1a4ea0 0%, #122038 100%);
+    }
+
+    .exp-poster-ghost {
+      position: absolute;
+      top: 16%;
+      left: 18px;
+      right: 18px;
+      color: rgba(255,255,255,.14);
+      font-family: var(--display);
+      font-size: clamp(64px, 8vw, 96px);
+      font-weight: 600;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+    }
+
+    .exp-poster-kicker {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      color: #fff;
+      font-family: var(--label);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .exp-poster-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 28px 18px 20px;
+      color: #fff;
+    }
+
+    .exp-poster-caption h3 {
+      margin: 0;
+      color: #fff;
+      font-family: var(--display);
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .exp-poster-caption .card-meta {
+      margin: 0 0 14px;
+      color: rgba(255,255,255,.78);
+      font-size: 12px;
+    }
+
+    .exp-poster-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      margin: 0 0 12px;
+    }
+
+    .exp-poster-stats strong {
+      display: block;
+      color: #fff;
+      font-family: var(--display);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .exp-poster-stats span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255,255,255,.78);
+      font-family: var(--label);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .exp-poster-caption .card-description {
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ========================================================
+       PORTFOLIO PLACEHOLDERS
+    ======================================================== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .portfolio-frame {
+      display: flex;
+      flex-direction: column;
+      padding: 0 0 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .work-cover {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #122038;
+      cursor: default;
+    }
+
+    .portfolio-frame .stage-card-button.work-cover {
+      cursor: pointer;
+    }
+
+    .work-cover img,
+    .portfolio-frame .stage-cover {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+
+    .work-mask {
+      position: absolute;
+      inset: 45% 0 0 0;
+      background: linear-gradient(to top, rgba(12, 22, 44, 0.92) 0%, rgba(12, 22, 44, 0.52) 55%, rgba(12, 22, 44, 0) 100%);
+      pointer-events: none;
+    }
+
+    .work-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      padding: 22px 18px 18px;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .work-caption h3 {
+      margin: 0 0 6px;
+      color: #fff;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .work-caption p {
+      margin: 0;
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .portfolio-frame .stage-card-button .work-play {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      bottom: auto;
+      left: auto;
+      z-index: 2;
+      padding: 8px 12px;
+      color: #fff;
+      background: var(--blue);
+      font-family: var(--label);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .placeholder-tags {
+      margin-top: 0;
+      padding: 14px 16px 0;
+    }
+
+    /* ========================================================
+       OPENCLAW / YANGXIA SHE
+    ======================================================== */
+    .openclaw-window {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(28px, 5vw, 72px);
+      margin-top: 48px;
+      align-items: stretch;
+    }
+
+    .openclaw-poster {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .openclaw-poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .openclaw-poster .work-mask {
+      inset: 50% 0 0 0;
+    }
+
+    .openclaw-poster figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      padding: 24px 20px 20px;
+      color: #fff;
+      font-family: var(--display);
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .openclaw-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .openclaw-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+      margin: 28px 0 32px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .openclaw-facts li {
+      margin: 0;
+    }
+
+    .openclaw-facts strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--blue);
+      font-family: var(--label);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .openclaw-facts span {
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .openclaw-link {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 12px 16px;
+      color: #fff;
+      background: var(--blue);
+      font-family: var(--label);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: 0.2s ease;
+    }
+
+    .openclaw-link:hover {
+      background: var(--blue-light);
+      transform: translateY(-2px);
+    }
+
+    /* ========================================================
+       CONTACT
+    ======================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(40px, 8vw, 110px);
+      margin-top: 48px;
+      align-items: start;
+    }
+
+    .contact-mail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+      margin-bottom: 22px;
+      padding: 20px;
+      color: white;
+      background: var(--blue);
+      font-family: var(--label);
+      font-size: clamp(14px, 2vw, 21px);
+      font-weight: 700;
+      text-align: center;
+      transition: 0.2s ease;
+    }
+
+    .contact-mail:hover {
+      background: var(--blue-light);
+      transform: translateY(-3px);
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-link,
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      transition: 0.2s ease;
+    }
+
+    .contact-link:hover,
+    .copy-btn:hover {
+      color: var(--blue);
+      border-color: var(--blue);
+      transform: translateX(4px);
+    }
+
+    .contact-icon {
+      display: grid;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: white;
+      background: var(--blue);
+      border-radius: 50%;
+      font-family: var(--label);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .copy-notice {
+      min-height: 18px;
+      margin: 12px 0 0;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ========================================================
+       RESUME MODAL
+    ======================================================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(10, 22, 40, 0.56);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: min(450px, 100%);
+      padding: 30px;
+      background: white;
+      box-shadow: 14px 14px 0 rgba(25,78,157,.23);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .modal-box h3 {
+      margin: 0;
+      color: var(--blue);
+      font-size: 27px;
+    }
+
+    .modal-box p {
+      margin: 10px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      color: var(--blue);
+      background: transparent;
+      border: 1px solid var(--line);
+      font-size: 20px;
+    }
+
+    .resume-option {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding: 16px;
+      color: white;
+      background: var(--blue);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .resume-option:hover {
+      background: var(--blue-light);
+    }
+
+    footer {
+      padding: 24px;
+      color: var(--muted);
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      font-family: var(--label);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      width: 42px;
+      height: 42px;
+      color: white;
+      background: var(--blue);
+      border: 0;
+      border-radius: 50%;
+      font-size: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ========================================================
+       RESPONSIVE
+    ======================================================== */
+    @media (max-width: 980px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding-bottom: 48px;
+      }
+
+      .hero-title {
+        width: 100%;
+      }
+
+      .hero-artboard {
+        position: relative;
+        inset: auto;
+        min-height: 0;
+        aspect-ratio: 1043 / 760;
+        margin-top: 20px;
+      }
+
+      .hero-art {
+        left: auto;
+        right: -4%;
+        bottom: 0;
+        width: 104%;
+        max-height: none;
+      }
+
+      .achievement-strip {
+        width: 100%;
+      }
+
+      .about-grid,
+      .contact-grid,
+      .openclaw-window {
+        grid-template-columns: 1fr;
+      }
+
+      .role-grid,
+      .startup-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-pin {
+        max-width: 46%;
+      }
+
+      .about-portrait-stage {
+        max-width: 500px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        padding: 0 16px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 14px;
+        right: 14px;
+        display: none;
+        padding: 18px;
+        background: white;
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 30px rgba(0,0,0,.12);
+      }
+
+      .nav-links.open {
+        display: grid;
+        gap: 18px;
+      }
+
+      .mobile-menu {
+        display: inline-block;
+      }
+
+      .resume-btn {
+        min-width: 62px;
+      }
+
+      .hero {
+        min-height: 0;
+      }
+
+      .hero-inner {
+        padding: 96px 20px 32px;
+      }
+
+      .hero-title {
+        font-size: clamp(82px, 28vw, 132px);
+      }
+
+      .hero-subtitle {
+        margin-top: 28px;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+
+      .hero-artboard {
+        min-height: 0;
+        margin-top: 24px;
+      }
+
+      .hero-art {
+        left: auto;
+        right: -4%;
+        bottom: 0;
+        width: 108%;
+      }
+
+      .hello-note {
+        top: 2%;
+        right: 0;
+        font-size: 25px;
+      }
+
+      .achievement-stage {
+        margin-top: 44px;
+      }
+
+      .achievement-strip {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .achievement {
+        min-height: 82px;
+        padding: 12px;
+        border-bottom: 1px solid rgba(255,255,255,.15);
+      }
+
+      .achievement:nth-child(2) {
+        border-right: 0;
+      }
+
+      .achievement:nth-child(3),
+      .achievement:nth-child(4) {
+        border-bottom: 0;
+      }
+
+      .hero-school,
+      .iteration-bar {
+        display: none;
+      }
+
+      .section {
+        padding: 80px 24px;
+      }
+
+      .experience-heading {
+        flex-wrap: wrap;
+      }
+
+      .exp-poster {
+        flex-basis: min(78vw, 320px);
+      }
+
+      .about-portrait,
+      .about-blue-shadow {
+        height: 440px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero {
+        position: relative;
+        background: var(--paper);
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      #about,
+      .hero-copy,
+      .hero-artboard,
+      .achievement-strip,
+      .achievement {
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .achievement-strip,
+      .achievement {
+        opacity: 1 !important;
+        clip-path: none !important;
+      }
+    }
+
+    @media print {
+      .nav,
+      .hero,
+      .iteration-bar,
+      .back-top,
+      .modal {
+        display: none !important;
+      }
+
+      .section {
+        padding: 32px 0;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/sheet0-case.css" />
+  <link rel="stylesheet" href="assets/stage-case.css" />
+  <link rel="stylesheet" href="assets/portfolio-library.css" />
+  <link rel="stylesheet" href="assets/river-case.css" />
+  <link rel="stylesheet" href="assets/pathways-gallery.css" />
 </head>
+
 <body>
-
-  <!-- ====== ENVELOPE INTRO ====== -->
-  <div id="env-intro" aria-modal="true" role="dialog" aria-label="Welcome letter">
-    <div class="envelope" id="envelope">
-      <!-- Triangular flap (top half, points downward when closed) -->
-      <div class="env-flap" id="env-flap"></div>
-      <!-- Handwriting text in lower body -->
-      <div class="env-body-text">
-        <p class="env-line1">Nice to have you here,</p>
-        <p class="env-line2">by Vivi</p>
+  <!-- ======================================================
+       NAVIGATION
+  ======================================================= -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active" data-i18n="navHome">首页</a>
+        <a href="#about" data-i18n="navAbout">关于我</a>
+        <a href="#education" data-i18n="navEducation">教育与获奖</a>
+        <a href="#experience" data-i18n="navExperience">经历</a>
+        <a href="#startup" data-i18n="navStartup">创业</a>
+        <a href="#projects" data-i18n="navProjects">作品集</a>
+        <a href="#contact" data-i18n="navContact">联系我</a>
       </div>
-      <p class="env-hint">— press the seal to open —</p>
-      <!-- Wax seal at the flap-tip center -->
-      <button class="wax-seal" id="wax-seal" aria-label="Open envelope">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <!-- Outer irregular wax blob -->
-          <path d="M60,10 C80,8 108,20 112,40 C116,60 106,90 90,104 C74,118 44,120 26,106 C8,92 4,64 8,44 C12,24 40,12 60,10Z" fill="#9b2335"/>
-          <!-- Wax drips -->
-          <ellipse cx="36" cy="113" rx="6" ry="4" fill="#9b2335" transform="rotate(-15 36 113)"/>
-          <ellipse cx="67" cy="115" rx="5" ry="3.5" fill="#9b2335"/>
-          <ellipse cx="91" cy="106" rx="4" ry="5.5" fill="#9b2335" transform="rotate(25 91 106)"/>
-          <ellipse cx="14" cy="78" rx="4" ry="6" fill="#9b2335" transform="rotate(-30 14 78)"/>
-          <!-- Inner rim circles -->
-          <circle cx="60" cy="60" r="43" fill="none" stroke="#c0392b" stroke-width="2" opacity="0.55"/>
-          <circle cx="60" cy="60" r="37" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-          <!-- 8-petal star decoration -->
-          <g fill="rgba(255,195,185,0.42)" transform="translate(60,60)">
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10"/>
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10" transform="rotate(45)"/>
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10" transform="rotate(90)"/>
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10" transform="rotate(135)"/>
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10" transform="rotate(180)"/>
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10" transform="rotate(225)"/>
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10" transform="rotate(270)"/>
-            <ellipse cx="0" cy="-22" rx="3.5" ry="10" transform="rotate(315)"/>
-          </g>
-          <!-- V monogram -->
-          <text x="60" y="74" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="42" font-weight="400" fill="#fff" opacity="0.95">V</text>
-          <!-- Shine highlight -->
-          <ellipse cx="46" cy="44" rx="9" ry="6" fill="rgba(255,255,255,0.22)" transform="rotate(-25 46 44)"/>
-        </svg>
-      </button>
-    </div>
-  </div>
 
-  <!-- Scroll progress bar -->
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Floating top nav (visible after hero scrolls) -->
-  <nav id="top-nav" aria-label="Page sections">
-    <span class="top-nav-name">Vivi Zhang</span>
-    <div class="top-nav-pills">
-      <a class="top-nav-pill" href="#achievements">Achievements</a>
-      <a class="top-nav-pill" href="#experience">Experience</a>
-      <a class="top-nav-pill" href="#education">Education</a>
-      <a class="top-nav-pill" href="#contact">Contact</a>
+      <div class="nav-tools">
+        <button class="tool-btn resume-btn" id="resumeButton" data-i18n="navResume">简历</button>
+        <button class="tool-btn" id="languageButton" title="Switch language">EN</button>
+        <button class="tool-btn" id="musicButton" title="播放 / 暂停 Lo-fi 咖啡厅氛围音乐">♪</button>
+        <button class="tool-btn mobile-menu" id="menuButton" title="菜单">☰</button>
+      </div>
     </div>
   </nav>
 
-  <!-- Floating bubble particles (canvas) -->
-  <canvas id="particles"></canvas>
+  <!-- ======================================================
+       HOME
+       用户上传主视觉 + 可编辑文字
+  ======================================================= -->
+  <div class="home-about-flow" id="homeAboutFlow">
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <!-- 可编辑：首页大标题 -->
+        <h1 class="hero-title">vivi<br>zhang</h1>
 
-  <!-- Butterflies (JS-generated) -->
-  <div id="butterflies" aria-hidden="true"></div>
-
-  <!-- ====== HERO ====== -->
-  <section id="hero">
-    <!-- Blurred photo as background -->
-    <div class="hero-bg-wrap" aria-hidden="true">
-      <img src="assets/vivi.jpg" alt="" class="hero-bg-img" />
-      <div class="hero-bg-overlay"></div>
-    </div>
-
-    <!-- Split layout: left text+bubbles / right photo -->
-    <div class="hero-split">
-
-      <!-- LEFT -->
-      <div class="hero-left">
-        <p class="hero-eyebrow">Hello, I'm</p>
-        <h1 class="hero-name">
-          Vivi Zhang
-          <span class="hero-zh">张文维</span>
-        </h1>
-
-        <p class="hero-intro">
-          I'm someone who chases new angles and turns them into things people actually use and share.
-          My background spans digital marketing, content, and growth — with a global lens on how
-          products feel, who they're for, and how they travel across cultures.<br/><br/>
-          Most recently: ProductHunt #1 launch, 13 viral posts at 1M+ reach, and co-founding a
-          startup that reached 10,000+ people. Currently wrapping up my B.A. at OUC (985) before
-          heading to HK. Always up for making something a little wild happen — say hi.
+        <!-- 可编辑：首页副标题 -->
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          BILINGUAL COMMUNICATION<br>
+          GRADUATE STUDENT<br>
+          AT POLYU
         </p>
 
-        <!-- 2 × 2 bubble grid -->
-        <nav class="bubble-nav" aria-label="Section navigation">
-          <button class="nav-bubble" data-target="achievements" style="--delay:0s">
-            <span class="b-glyph">✦</span>
-            <span class="b-label">Achievements</span>
-          </button>
-          <button class="nav-bubble" data-target="experience" style="--delay:1.2s">
-            <span class="b-glyph">◈</span>
-            <span class="b-label">Experience</span>
-          </button>
-          <button class="nav-bubble" data-target="education" style="--delay:0.5s">
-            <span class="b-glyph">❋</span>
-            <span class="b-label">Education</span>
-          </button>
-          <button class="nav-bubble" data-target="contact" style="--delay:1.8s">
-            <span class="b-glyph">✉</span>
-            <span class="b-label">Contact</span>
-          </button>
-        </nav>
+        <!-- 可编辑：首页描述 -->
+        <p class="hero-description" data-i18n="heroDescription">
+          Turning ideas into bridges<br>
+          between cultures and people.
+        </p>
 
-        <!-- Hero social row -->
-        <div class="hero-social">
-          <a href="https://www.instagram.com/vvenvvei_/" target="_blank" rel="noopener" class="hero-social-btn" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="https://x.com/whenwezhang0528" target="_blank" rel="noopener" class="hero-social-btn" aria-label="X">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="https://www.xiaohongshu.com/user/profile/5f54233c0000000001009dcf" target="_blank" rel="noopener" class="hero-social-btn" aria-label="小红书 REDnote">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm9.75 1.5h-1.5v3.75H7.5v1.5h3.75V16.5h1.5v-3.75H16.5v-1.5h-3.75V7.5z"/></svg>
-          </a>
+        <div class="hero-line"></div>
+
+        <div class="hero-scroll">
+          SCROLL
+          <span>↓</span>
         </div>
       </div>
 
-      <!-- RIGHT: polaroid stack -->
-      <div class="hero-right">
-        <div class="polaroid-stack" id="polaroid-stack">
-          <div class="polaroid polaroid--active">
-            <img src="assets/vivi-1.jpg" alt="Vivi Zhang" />
-          </div>
-          <div class="polaroid polaroid--behind-1">
-            <img src="assets/vivi-2.jpg" alt="Vivi Zhang" />
-          </div>
-          <div class="polaroid polaroid--behind-2">
-            <img src="assets/vivi-3.jpg" alt="Vivi Zhang" />
-          </div>
-          <div class="polaroid-nav">
-            <button class="pol-btn pol-prev" aria-label="Previous photo">&#8592;</button>
-            <button class="pol-btn pol-next" aria-label="Next photo">&#8594;</button>
-          </div>
-        </div>
+      <div class="hero-artboard">
+        <!-- 用户上传的合成主视觉 -->
+        <img
+          class="hero-art"
+          src="assets/vivi-home-image.jpg"
+          alt="Vivi Zhang portrait collage"
+        >
+
+        <!-- 可编辑：手写文字 -->
+        <div class="hello-note">Hello,<br>I'm Vivi</div>
       </div>
 
+      <div class="hero-school" data-i18n="heroSchool">
+        VIVI ZHANG · MABCC STUDENT, THE HONG KONG POLYTECHNIC UNIVERSITY
+      </div>
     </div>
+
   </section>
 
-  <!-- ====== ACHIEVEMENTS ====== -->
-  <section id="achievements" class="page-section">
-    <div class="sec-bg">
-      <img src="assets/vivi.jpg" alt="" aria-hidden="true" class="sec-photo" />
-      <div class="sec-overlay" style="--tint:rgba(55,90,48,0.62)"></div>
+  <!-- ======================================================
+       ITERATION LOG
+  ======================================================= -->
+  <aside class="iteration-bar" id="iterationBar">
+    <button class="iteration-toggle" id="iterationToggle">ITERATION LOG</button>
+
+    <div class="iteration-panel">
+      <h3 data-i18n="iterationTitle">迭代日历</h3>
+      <p data-i18n="iterationIntro">记录网站按天更新的重要设计与内容变化。</p>
+
+      <div class="iteration-item">
+        <span class="iteration-date">2026.09.23 / V1</span>
+        <p data-i18n="iteration1">
+          建立蓝色杂志拼贴风作品集；加入中英文切换、简历下载、经历卡片与联系方式。
+        </p>
+      </div>
+
+      <div class="iteration-item">
+        <span class="iteration-date">2026.09.23 / V2</span>
+        <p data-i18n="iteration2">
+          重构首页为战绩优先；加入 #1、600+、2,100+、10K+ 数据条与数字动画。
+        </p>
+      </div>
+
+      <div class="iteration-item">
+        <span class="iteration-date">2026.09.23 / V3</span>
+        <p data-i18n="iteration3">
+          首页改为可编辑拼贴对象：大标题、人物、胶带、照片卡、路牌、手写字和涂鸦线均可单独修改。
+        </p>
+      </div>
     </div>
-    <div class="sec-inner">
-      <h2 class="sec-title">Achievements</h2>
+  </aside>
 
-      <div class="stats-row">
-        <div class="stat-card">
-          <span class="stat-num">7</span>
-          <span class="stat-lbl">IELTS Score<br/>(Speaking 7)</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">13</span>
-          <span class="stat-lbl">Viral Posts<br/>1M+ reach each</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">607</span>
-          <span class="stat-lbl">CET-4 Score</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">3.72</span>
-          <span class="stat-lbl">GPA · 985 Uni</span>
+  <!-- ======================================================
+       ABOUT
+  ======================================================= -->
+  <section class="section section-white" id="about">
+    <span class="section-label reveal" data-i18n="aboutLabel">01 / 关于我</span>
+
+    <div class="about-grid">
+      <div class="about-portrait-stage reveal">
+        <div class="about-blue-shadow"></div>
+
+        <div class="about-portrait">
+          <img src="assets/vivi-portrait.jpg" alt="Vivi Zhang original color portrait">
         </div>
       </div>
 
-      <!-- Open-to badges -->
-      <div class="open-to-strip">
-        <span class="open-to-label">Open to</span>
-        <span class="open-to-pill">Marketing</span>
-        <span class="open-to-pill">Growth</span>
-        <span class="open-to-pill">Content</span>
-        <span class="open-to-pill">Product</span>
-        <span class="open-to-pill">HK / Overseas / Remote</span>
-      </div>
+      <div class="reveal">
+        <h2 class="about-heading" data-i18n="aboutHeading">你好，我是 Vivi。</h2>
+        <div class="about-keywords">AI + CREATE + MIND + ∞</div>
 
-      <h3 class="sub-heading">Awards & Honors</h3>
-      <div class="award-grid">
-        <div class="glass-card award-card">
-          <span class="a-medal">🥇</span>
-          <div>
-            <strong>外研社·国才杯 English Speech</strong>
-            <p>Provincial Special Prize + National Silver</p>
-          </div>
-        </div>
-        <div class="glass-card award-card">
-          <span class="a-medal">🥇</span>
-          <div>
-            <strong>外教社 Cross-cultural Competition</strong>
-            <p>Provincial Champion + National 2nd Prize</p>
-          </div>
-        </div>
-        <div class="glass-card award-card">
-          <span class="a-medal">🥈</span>
-          <div>
-            <strong>21st Century Cup English Speech</strong>
-            <p>Provincial Runner-up</p>
-          </div>
-        </div>
-        <div class="glass-card award-card">
-          <span class="a-medal">🌟</span>
-          <div>
-            <strong>AEON (Japan) Scholarship</strong>
-            <p>2023 Recipient</p>
-          </div>
-        </div>
-        <div class="glass-card award-card">
-          <span class="a-medal">🌟</span>
-          <div>
-            <strong>Outstanding Volunteer</strong>
-            <p>2024 Qingdao Multinational Corporate Summit</p>
-          </div>
-        </div>
-        <div class="glass-card award-card">
-          <span class="a-medal">🎓</span>
-          <div>
-            <strong>Academic Excellence Scholarship</strong>
-            <p>OUC 2023 · 2024 · 2025</p>
-          </div>
-        </div>
-      </div>
+        <p class="about-copy" data-i18n="aboutCopy">
+          我是张文维（Vivi），香港理工大学双语企业传讯硕士在读，本科毕业于中国海洋大学英语系。
+          我拥有产品出海、海外社交媒体增长、品牌传播、内容营销、社群运营与国际商务翻译经验。
+          <br><br>
+          我关注创意如何转化为真实的增长与连接：从 AI 产品的 Product Hunt 发布，到全球社媒内容运营，
+          再到跨文化商业沟通，我持续探索 AI、内容、品牌与全球化市场之间的交集。
+        </p>
 
-      <h3 class="sub-heading">Featured Build</h3>
-      <div class="glass-card featured-card">
-        <span class="vibe-badge">Vibe-coded</span>
-        <h4>Live Project on GitHub</h4>
-        <p>Built with vibe-coding — real product shipped from scratch. More details coming soon.</p>
-        <a href="https://github.com/Vivizhang0528" target="_blank" rel="noopener" class="ghost-link">View on GitHub →</a>
+        <div class="tags" id="aboutTags"></div>
+      </div>
+    </div>
+
+    <!-- 可编辑：职业数据条，进入本区时启动数字动画 -->
+    <div class="achievement-stage" id="achievementStage">
+      <div class="achievement-strip" id="achievementStrip">
+        <div class="achievement">
+          <span class="achievement-number" data-count="1" data-prefix="#" data-suffix="">#1</span>
+          <span class="achievement-label" data-i18n="stat1">PRODUCT OF THE DAY</span>
+        </div>
+
+        <div class="achievement">
+          <span class="achievement-number" data-count="600" data-prefix="" data-suffix="+">600+</span>
+          <span class="achievement-label" data-i18n="stat2">PRODUCT HUNT UPVOTES</span>
+        </div>
+
+        <div class="achievement">
+          <span class="achievement-number" data-count="2100" data-prefix="" data-suffix="+">2,100+</span>
+          <span class="achievement-label" data-i18n="stat3">LOCALIZED CONTENTS</span>
+        </div>
+
+        <div class="achievement">
+          <span class="achievement-number" data-count="10000" data-prefix="" data-suffix="+">10K+</span>
+          <span class="achievement-label" data-i18n="stat4">FACEBOOK WEEKLY GROWTH</span>
+        </div>
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- ====== EXPERIENCE ====== -->
-  <section id="experience" class="page-section">
-    <div class="sec-bg">
-      <img src="assets/vivi.jpg" alt="" aria-hidden="true" class="sec-photo" />
-      <div class="sec-overlay" style="--tint:rgba(40,70,55,0.65)"></div>
+  <!-- ======================================================
+       EDUCATION
+  ======================================================= -->
+  <section class="section section-paper" id="education">
+    <span class="section-label reveal" data-i18n="eduLabel">02 / 教育与获奖</span>
+    <h2 class="section-title reveal" data-i18n="eduTitle">成长路径<br>与舞台。</h2>
+    <p class="section-intro reveal" data-i18n="eduIntro">
+      从重庆到青岛、新竹，再南下香港。舞台上的三张照片，是 Public Speaker、Event Coordinator 和 Singer。
+    </p>
+
+    <div class="edu-map-block reveal">
+      <h3 class="sub-heading" data-i18n="timelineTitle">教育经历</h3>
+      <div class="edu-map-wrap" id="eduMap"></div>
     </div>
-    <div class="sec-inner">
-      <h2 class="sec-title">Experience</h2>
-      <div class="timeline">
 
-        <div class="glass-card tl-card">
-          <div class="tl-meta"><span class="tl-date">2025.10 – Present</span><span class="tl-tag">Startup</span></div>
-          <h3>Global Growth & Community Intern</h3>
-          <h4>Heliopause Technology · Sheet0 &nbsp;(Remote)</h4>
-          <ul>
-            <li>Assisted <strong>ProductHunt #1</strong> launch; iterated GTM strategy &amp; designed outreach across X / LinkedIn / Discord / YouTube.</li>
-            <li>Built KOL/UGC partnership pipeline; led business negotiations and set up collaboration workflows.</li>
-            <li>Ran 50+ user interviews; assisted UI/UX; vibe-coded Docs &amp; landing pages from scratch.</li>
-          </ul>
-        </div>
-
-        <div class="glass-card tl-card">
-          <div class="tl-meta"><span class="tl-date">2025.6 – 2025.9</span><span class="tl-tag">Big Co.</span></div>
-          <h3>Overseas Social Media Operations Intern</h3>
-          <h4>Transsion Holdings · Brand: Moviebox</h4>
-          <ul>
-            <li>Managed a 6-person multinational team (Indonesia, Philippines, Bangladesh, Nigeria); English as daily working language.</li>
-            <li>Produced <strong>13 viral posts</strong> with 1M+ reach each; achieved <strong>10k+ new followers in a single week</strong>.</li>
-            <li>Google Analytics: <strong>15% new-user conversion rate</strong> from social media channels.</li>
-          </ul>
-        </div>
-
-        <div class="glass-card tl-card">
-          <div class="tl-meta"><span class="tl-date">2024.7 – 2025.2</span><span class="tl-tag">Founder</span></div>
-          <h3>Product Manager · Co-founder</h3>
-          <h4>Xinghekong Education Technology · Qingdao</h4>
-          <ul>
-            <li>Led 20-person team; designed company-wide SOPs; independently chaired 30+ meetings.</li>
-            <li>Optimised community strategy via user feedback data → <strong>30% uplift</strong> in community engagement.</li>
-            <li>Project served <strong>10,000+ people</strong> via 3 schools &amp; 6 social institutions; incubated into Yiyou Youth &amp; Wteam+.</li>
-          </ul>
-        </div>
-
-        <div class="glass-card tl-card">
-          <div class="tl-meta"><span class="tl-date">2023.8 – 2025.6</span><span class="tl-tag">Campus</span></div>
-          <h3>Deputy Director &amp; Competition Head</h3>
-          <h4>OUC Student Art Troupe &nbsp;·&nbsp; English Club</h4>
-          <ul>
-            <li>Screened <strong>400+</strong> candidates across 2 school-wide recruitment drives; 50h+ total interview coordination.</li>
-            <li>Planned 10 school-level cultural events; campus co-promotion with <strong>Xiaomi REDMI Turbo 4 Pro</strong>.</li>
-            <li>Supported 6 national English competitions; coordinated <strong>600+</strong> participants.</li>
-          </ul>
-        </div>
-
-      </div>
+    <div class="creative-roles reveal">
+      <h3 class="sub-heading" data-i18n="rolesTitle">创意角色</h3>
+      <div class="role-grid" id="roleGrid"></div>
     </div>
   </section>
 
-  <!-- ====== EDUCATION ====== -->
-  <section id="education" class="page-section">
-    <div class="sec-bg">
-      <img src="assets/vivi.jpg" alt="" aria-hidden="true" class="sec-photo" />
-      <div class="sec-overlay" style="--tint:rgba(60,85,45,0.58)"></div>
-    </div>
-    <div class="sec-inner">
-      <h2 class="sec-title">Education</h2>
-      <div class="edu-stack">
-
-        <div class="glass-card edu-card">
-          <div class="edu-yr">2022 – 2026</div>
-          <div class="edu-body">
-            <h3>B.A. English &nbsp;<span class="badge">985</span></h3>
-            <p class="edu-school">Ocean University of China, Qingdao</p>
-            <p>GPA 3.72 &nbsp;·&nbsp; IELTS 7 (Speaking 7) &nbsp;·&nbsp; TEM4 Excellent &nbsp;·&nbsp; CET-4: 607</p>
-            <p>Top courses: Speech &amp; Debate 98.5 / Translation 97.5 / Diplomatic Etiquette 95</p>
-          </div>
-        </div>
-
-        <div class="glass-card edu-card">
-          <div class="edu-yr">2025.2 – 2025.6</div>
-          <div class="edu-body">
-            <h3>Exchange Scholar &nbsp;<span class="badge">Taiwan TOP 2</span></h3>
-            <p class="edu-school">National Tsing Hua University · Dept. of Foreign Languages</p>
-            <p>Overall grade: A &nbsp;·&nbsp; 3 large-scale international events organised</p>
-            <p>3 viral exchange articles — 10,000+ reads each; branded content with local merchants</p>
-          </div>
-        </div>
-
-        <div class="glass-card edu-card edu-card--highlight">
-          <div class="edu-yr">2025</div>
-          <div class="edu-body">
-            <h3>Postgraduate Offers &nbsp;<span class="badge badge--pink">HK</span></h3>
-            <p>The University of Hong Kong (HKU)</p>
-            <p>The Chinese University of Hong Kong (CUHK)</p>
-            <p>The Hong Kong Polytechnic University (PolyU)</p>
-          </div>
-        </div>
-
+  <!-- ======================================================
+       EXPERIENCE
+  ======================================================= -->
+  <section class="section section-white" id="experience">
+    <div class="experience-heading reveal">
+      <div>
+        <span class="section-label" data-i18n="experienceLabel">03 / 工作经历</span>
+        <h2 class="section-title" data-i18n="experienceTitle">把内容做成<br>增长。</h2>
+        <p class="section-intro" data-i18n="experienceIntro">
+          从 AI 产品全球发布、海外内容增长、线下社区活动，到创业项目与国际商务口译，每张海报是一段成果。
+        </p>
       </div>
+      <div class="experience-controls">
+        <button type="button" class="exp-nav-btn" id="expPrev" aria-label="上一张">←</button>
+        <button type="button" class="exp-nav-btn" id="expNext" aria-label="下一张">→</button>
+      </div>
+    </div>
+
+    <div class="experience-window" id="experienceWindow">
+      <div class="experience-track" id="experienceGrid"></div>
     </div>
   </section>
 
-  <!-- ====== CONTACT ====== -->
-  <section id="contact" class="page-section contact-section">
-    <div class="sec-inner contact-inner">
-      <h2 class="sec-title">Let's Connect</h2>
-      <p class="contact-sub">Open to opportunities in HK, overseas, or remote.<br/>Marketing &nbsp;·&nbsp; Growth &nbsp;·&nbsp; Content &nbsp;·&nbsp; Product</p>
+  <!-- ======================================================
+       STARTUP EXPERIENCE
+  ======================================================= -->
+  <section class="section section-paper" id="startup">
+    <span class="section-label reveal" data-i18n="startupLabel">04 / Startup Experience</span>
+    <h2 class="section-title reveal" data-i18n="startupTitle">创业现场。</h2>
+    <p class="section-intro reveal" data-i18n="startupIntro">
+      从学生初创、AI SaaS，到正在筹备的小面生意，在这里单独展出。
+    </p>
+    <div class="startup-grid" id="startupGrid"></div>
+  </section>
 
-      <!-- Beyond-work hobby grid (condensed) -->
-      <div class="beyond-work">
-        <div class="glass-card hobby-card">
-          <span class="hobby-icon">📸</span>
-          <h3>Photography &amp; Film</h3>
-          <p>Analog film, city life across Taiwan, Qingdao &amp; Beijing.</p>
-        </div>
-        <div class="glass-card hobby-card">
-          <span class="hobby-icon">✍️</span>
-          <h3>Content Creation</h3>
-          <p>Viral articles, personal media &amp; cross-platform storytelling.</p>
-        </div>
-        <div class="glass-card hobby-card">
-          <span class="hobby-icon">🌏</span>
-          <h3>Language &amp; Culture</h3>
-          <p>Cross-cultural bridge-builder; picking up Cantonese for HK life.</p>
-        </div>
-        <div class="glass-card hobby-card">
-          <span class="hobby-icon">🎭</span>
-          <h3>Performing Arts</h3>
-          <p>Stage production &amp; CCTV-archived gala with OUC Art Troupe.</p>
-        </div>
+  <!-- ======================================================
+       PORTFOLIO
+  ======================================================= -->
+  <section class="section section-white" id="projects">
+    <span class="section-label reveal" data-i18n="projectLabel">05 / 作品集</span>
+    <h2 class="section-title reveal" data-i18n="projectTitle">精选<br>作品。</h2>
+
+    <p class="section-intro reveal" data-i18n="projectIntro">
+      从舞台视觉、产品发布到教育项目，点击案例查看作品。
+    </p>
+
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </section>
+
+
+  <!-- ======================================================
+       CONTACT
+  ======================================================= -->
+  <section class="section section-paper" id="contact">
+    <span class="section-label reveal" data-i18n="contactLabel">06 / 联系我</span>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2 class="section-title" data-i18n="contactTitle">一起创造<br>影响力。</h2>
+
+        <p class="section-intro" data-i18n="contactIntro">
+          欢迎交流海外营销、品牌传播、GTM、内容营销、产品营销与 AI 增长相关机会。
+        </p>
       </div>
 
-      <!-- Social platforms -->
-      <div class="social-links">
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/vvenvvei_/" target="_blank" rel="noopener" class="social-btn social-btn--instagram" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-          </svg>
+      <div class="reveal">
+        <a class="contact-mail" href="mailto:26124419g@connect.polyu.hk">
+          26124419g@connect.polyu.hk
         </a>
-        <!-- X / Twitter -->
-        <a href="https://x.com/whenwezhang0528" target="_blank" rel="noopener" class="social-btn social-btn--x" aria-label="X / Twitter">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
-        <!-- 小红书 REDnote -->
-        <a href="https://www.xiaohongshu.com/user/profile/5f54233c0000000001009dcf" target="_blank" rel="noopener" class="social-btn social-btn--xiaohongshu" aria-label="小红书 REDnote">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-            <path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm9.75 1.5h-1.5v3.75H7.5v1.5h3.75V16.5h1.5v-3.75H16.5v-1.5h-3.75V7.5z"/>
-          </svg>
-        </a>
-      </div>
 
-      <div class="contact-links">
-        <a href="mailto:zhangwenwei0528@163.com" class="ghost-btn">zhangwenwei0528@163.com</a>
-        <a href="https://github.com/Vivizhang0528" target="_blank" rel="noopener" class="ghost-btn">GitHub</a>
+        <div class="contact-links">
+          <a class="contact-link" href="https://www.linkedin.com/in/vivi-zhang-31182638a/" target="_blank" rel="noopener">
+            <span class="contact-icon">in</span>
+            <span>LinkedIn / Vivi Zhang</span>
+          </a>
+
+          <a class="contact-link" href="https://www.xiaohongshu.com/user/profile/5f54233c0000000001009dcf" target="_blank" rel="noopener">
+            <span class="contact-icon">RED</span>
+            <span data-i18n="rednote">小红书 / Rednote</span>
+          </a>
+
+          <button class="copy-btn" id="wechatButton">
+            <span class="contact-icon">微</span>
+            <span data-i18n="wechatButton">点击复制微信号</span>
+          </button>
+        </div>
+
+        <p class="copy-notice" id="copyNotice"></p>
       </div>
-      <p class="contact-meta">WeChat: <strong>Lupus4vv17</strong> &nbsp;·&nbsp; +86 139 9600 4138</p>
     </div>
   </section>
 
-  <script src="script.js"></script>
+  <footer>
+    © <span id="year"></span> Vivi Zhang · Global Marketing / Brand Communication / AI Growth
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <!-- ======================================================
+       RESUME DOWNLOAD MODAL
+  ======================================================= -->
+  <div class="modal" id="resumeModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <h3 data-i18n="resumeTitle">下载简历</h3>
+          <p data-i18n="resumeText">请选择中文或英文版本。</p>
+        </div>
+
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+
+      <a class="resume-option" href="resume-cn.pdf" download>
+        <span data-i18n="resumeCn">下载中文简历</span>
+        <span>↓</span>
+      </a>
+
+      <a class="resume-option" href="resume-en.pdf" download>
+        <span data-i18n="resumeEn">下载英文简历</span>
+        <span>↓</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================
+       TRILINGUAL TEXT
+    ======================================================== */
+    const text = {
+      zh: {
+        navHome: "首页",
+        navAbout: "关于我",
+        navEducation: "教育与获奖",
+        navExperience: "经历",
+        navStartup: "创业",
+        navProjects: "作品集",
+        navOpenclaw: "养虾社",
+        navContact: "联系我",
+        navResume: "简历",
+
+        heroSubtitle: "香港理工大学<br>双语企业传讯<br>硕士在读",
+        heroDescription: "让创意成为连接文化<br>与人的桥梁。",
+        heroSchool: "张文维 VIVI ZHANG · 香港理工大学双语企业传讯硕士在读",
+
+        stat1: "PRODUCT HUNT 当日第一",
+        stat2: "PRODUCT HUNT UPVOTES",
+        stat3: "海外本地化内容",
+        stat4: "FACEBOOK 周增粉",
+
+        aboutLabel: "01 / 关于我",
+        aboutHeading: "你好，我是 Vivi。",
+        aboutCopy: `我是张文维（Vivi），香港理工大学双语企业传讯硕士在读，本科毕业于中国海洋大学英语系。
+          我拥有产品出海、海外社交媒体增长、品牌传播、内容营销、社群运营与国际商务翻译经验。
+          <br><br>
+          我关注创意如何转化为真实的增长与连接：从 AI 产品的 Product Hunt 发布，到全球社媒内容运营，
+          再到跨文化商业沟通，我持续探索 AI、内容、品牌与全球化市场之间的交集。`,
+
+        eduLabel: "02 / 教育与获奖",
+        eduTitle: "成长路径<br>与舞台。",
+        eduIntro: "从重庆到青岛、新竹，再南下香港。舞台上的三张照片，是 Public Speaker、Event Coordinator 和 Singer。",
+        timelineTitle: "教育经历",
+        awardsTitle: "获奖与实践",
+        rolesTitle: "创意角色",
+
+        experienceLabel: "03 / 工作经历",
+        experienceTitle: "把内容做成<br>增长。",
+        experienceIntro: "海外内容增长、线下社区活动与国际商务口译，每张海报是一段成果。",
+        expPrev: "上一张",
+        expNext: "下一张",
+
+        startupLabel: "04 / Startup Experience",
+        startupTitle: "创业现场。",
+        startupIntro: "从学生初创、AI SaaS，到正在筹备的小面生意，在这里单独展出。",
+
+        projectLabel: "05 / 作品集",
+        projectTitle: "精选<br>作品。",
+        projectIntro: "舞台视觉与其他精选作品，点击案例查看。",
+
+        openclawLabel: "05 / 养虾社",
+        openclawTitle: "OpenClaw<br>线下活动。",
+        openclawIntro: "2026年3月14日下午，养虾社在北京举办 OpenClaw Weekly Meetup，活动现场座无虚席。第二阶段由42章经创始人曲凯主持圆桌，对话明势创投徐之浩、PingCAP联合创始人黄东旭，以及养虾社发起人、Sheet0创始人王文锋，讨论 OpenClaw、Agent 与未来组织。",
+        openclawCaption: "OpenClaw Weekly Meetup · 北京",
+        openclawRole: "我参与了这场活动的策划与视觉设计。养虾社是一个围绕 OpenClaw 的中立社区，对想学习的人开放，也欢迎企业和个人在这里做分享。",
+        openclawWhenLabel: "时间",
+        openclawWhen: "2026.03.14（周六）14:00",
+        openclawWhereLabel: "地点",
+        openclawWhere: "北京 · 朝阳区",
+        openclawSceneLabel: "现场",
+        openclawScene: "座无虚席",
+        openclawTalkLabel: "圆桌",
+        openclawTalk: "曲凯 × 徐之浩、黄东旭、王文锋",
+        openclawLink: "阅读公众号回顾 ↗",
+
+        contactLabel: "06 / 联系我",
+        contactTitle: "一起创造<br>影响力。",
+        contactIntro: "欢迎交流海外营销、品牌传播、GTM、内容营销、产品营销与 AI 增长相关机会。",
+        rednote: "小红书 / Rednote",
+        wechatButton: "点击复制微信号",
+        copied: "微信号已复制：Whenwezhang3",
+        copyFail: "微信号：Whenwezhang3",
+
+        resumeTitle: "下载简历",
+        resumeText: "请选择中文或英文版本。",
+        resumeCn: "下载中文简历",
+        resumeEn: "下载英文简历",
+
+        iterationTitle: "迭代日历",
+        iterationIntro: "记录网站按天更新的重要设计与内容变化。",
+        iteration1: "建立蓝色杂志拼贴风作品集；加入中英文切换、简历下载、经历卡片与联系方式。",
+        iteration2: "重构首页为战绩优先；加入 #1、600+、2,100+、10K+ 数据条与数字动画。",
+        iteration3: "首页改为可编辑拼贴对象：大标题、人物、胶带、照片卡、路牌、手写字和涂鸦线均可单独修改。"
+      },
+
+      en: {
+        navHome: "HOME",
+        navAbout: "ABOUT",
+        navEducation: "EDUCATION",
+        navExperience: "EXPERIENCE",
+        navStartup: "STARTUP",
+        navProjects: "PORTFOLIO",
+        navOpenclaw: "YANGXIA SHE",
+        navContact: "CONTACT",
+        navResume: "RESUME",
+
+        heroSubtitle: "BILINGUAL COMMUNICATION<br>GRADUATE STUDENT<br>AT POLYU",
+        heroDescription: "Turning ideas into bridges<br>between cultures and people.",
+        heroSchool: "VIVI ZHANG · MABCC STUDENT, THE HONG KONG POLYTECHNIC UNIVERSITY",
+
+        stat1: "PRODUCT OF THE DAY",
+        stat2: "PRODUCT HUNT UPVOTES",
+        stat3: "LOCALIZED CONTENTS",
+        stat4: "FACEBOOK WEEKLY GROWTH",
+
+        aboutLabel: "01 / ABOUT",
+        aboutHeading: "Hello, I'm Vivi.",
+        aboutCopy: `I am Vivi Zhang, a Bilingual Corporate Communication graduate student at The Hong Kong Polytechnic University,
+          with a BA background in English from Ocean University of China. I bring hands-on experience in global product launches,
+          overseas social media growth, brand communication, content marketing, community operations and business interpreting.
+          <br><br>
+          I care about turning creative ideas into measurable growth and meaningful connection—from launching AI products on Product Hunt,
+          to building global social content, to facilitating cross-cultural business communication.`,
+
+        eduLabel: "02 / EDUCATION & AWARDS",
+        eduTitle: "PATHWAYS<br>& STAGES.",
+        eduIntro: "From Chongqing to Qingdao and Hsinchu, then south to Hong Kong. The three photographs are Public Speaker, Event Coordinator, and Singer.",
+        timelineTitle: "Education",
+        awardsTitle: "Awards & Activities",
+        rolesTitle: "Creative Roles",
+
+        experienceLabel: "03 / EXPERIENCE",
+        experienceTitle: "CONTENT INTO<br>GROWTH.",
+        experienceIntro: "Overseas content growth, a live community meetup and business interpreting—each poster is a result.",
+        expPrev: "Previous",
+        expNext: "Next",
+
+        startupLabel: "04 / STARTUP EXPERIENCE",
+        startupTitle: "Startup<br>Experience.",
+        startupIntro: "A student start-up, an AI SaaS, and a noodle shop I plan to build — shown here as one column.",
+
+        projectLabel: "05 / PORTFOLIO",
+        projectTitle: "SELECTED<br>WORK.",
+        projectIntro: "Stage visuals and other selected work — open a case to explore.",
+
+        openclawLabel: "05 / YANGXIA SHE",
+        openclawTitle: "An OpenClaw<br>live meetup.",
+        openclawIntro: "On the afternoon of 14 March 2026, Yangxia She hosted the OpenClaw Weekly Meetup in Beijing, and the room was packed. In the second half, 42ZhangJing founder Qu Kai moderated a roundtable with Mingshi Capital’s Xu Zhihao, PingCAP co-founder Huang Dongxu, and Yangxia She initiator and Sheet0 founder Wang Wenfeng, on OpenClaw, agents, and the future of organizations.",
+        openclawCaption: "OpenClaw Weekly Meetup · Beijing",
+        openclawRole: "I helped plan the event and designed its visual identity. Yangxia She is a neutral OpenClaw community: a place to learn, and an open stage for people and companies who want to share.",
+        openclawWhenLabel: "When",
+        openclawWhen: "14 March 2026 (Saturday), 14:00",
+        openclawWhereLabel: "Where",
+        openclawWhere: "Chaoyang, Beijing",
+        openclawSceneLabel: "The room",
+        openclawScene: "Packed house",
+        openclawTalkLabel: "Roundtable",
+        openclawTalk: "Qu Kai with Xu Zhihao, Huang Dongxu and Wang Wenfeng",
+        openclawLink: "Read the official recap ↗",
+
+        contactLabel: "06 / CONTACT",
+        contactTitle: "LET'S MAKE<br>IMPACT.",
+        contactIntro: "Open to conversations and opportunities in global marketing, brand communication, GTM, content marketing, product marketing and AI growth.",
+        rednote: "Rednote / Xiaohongshu",
+        wechatButton: "COPY WECHAT ID",
+        copied: "WeChat ID copied: Whenwezhang3",
+        copyFail: "WeChat ID: Whenwezhang3",
+
+        resumeTitle: "Download Resume",
+        resumeText: "Please choose your preferred language.",
+        resumeCn: "Download Chinese Resume",
+        resumeEn: "Download English Resume",
+
+        iterationTitle: "Iteration Log",
+        iterationIntro: "A day-by-day record of key changes to this portfolio.",
+        iteration1: "Created the blue editorial-collage portfolio, with language switcher, resume downloads, experience cards and contact links.",
+        iteration2: "Rebuilt the hero around measurable achievements, including #1, 600+, 2,100+ and 10K+ animated metrics.",
+        iteration3: "Rebuilt the homepage as editable collage objects: title, portrait, tape, photo card, signpost, handwriting and scribble can all be changed separately."
+      }
+    };
+
+    /* ========================================================
+       DYNAMIC CONTENT
+    ======================================================== */
+    const data = {
+      zh: {
+        tags: [
+          "AI 原生",
+          "全球传播",
+          "创意增长",
+          "GTM 策略",
+          "品牌传播",
+          "内容营销",
+          "Figma / AI 工具"
+        ],
+
+        mapStops: {
+          cq: { city: "重庆", school: "重庆八中", meta: "高中" },
+          qd: { city: "青岛", school: "中国海洋大学", meta: "2022.09 – 2026.07 · 英语系本科" },
+          hc: { city: "新竹", school: "国立清华大学", meta: "2025.02 – 2025.06 · 外文系交换" },
+          hk: { city: "香港", school: "香港理工大学", meta: "2026.09 – 2028.03 · MABCC 硕士在读" }
+        },
+        roles: [
+          { role: "Public Speaker", cover: "assets/个人成就-英语演讲.jpg", kind: "speaker" },
+          { role: "Event Coordinator", cover: "assets/ouc-centennial.jpg", kind: "coordinator" },
+          { role: "Singer", cover: "assets/歌手照片.jpg", kind: "singer" }
+        ],
+        timeline: [
+          ["高中", "重庆八中", "高中"],
+          ["2022.09 – 2026.07", "中国海洋大学", "英语系 · 本科"],
+          ["2025.02 – 2025.06", "国立清华大学", "外文系 · 公派交换 · 成绩均 A"],
+          ["2026.09 – 2028.03", "香港理工大学", "双语企业传讯（MABCC）· 硕士在读"]
+        ],
+
+        awards: [
+          [
+            "人文艺术",
+            [
+              "校园歌手大赛",
+              "校艺术团活动",
+              "小米 × 哈利波特联名活动"
+            ]
+          ],
+          [
+            "商业实践",
+            [
+              "Sheet0 Product Hunt 发布当日 #1",
+              "MovieBox 海外社媒增长实践",
+              "星河创教育科技创业项目"
+            ]
+          ],
+          [
+            "语言能力",
+            [
+              "英语翻译本科背景",
+              "第 28 届中国国际渔业博览会口译",
+              "服务 Cornelis Vrolijk BV"
+            ]
+          ]
+        ],
+
+        startups: [
+          {
+            kicker: "01 / AI SaaS",
+            title: "Sheet0",
+            meta: "2025.10 – 2026.04 · 北京氦焰科技 · Start-up GTM Intern",
+            stats: [
+              ["#1", "Product Hunt 当日第一"],
+              ["600", "Upvotes"]
+            ],
+            description: "参与 Sheet0 首次 Product Hunt 发布，产品登上当日榜第一并获得 600 upvotes。负责多平台增长内容、海外红人及合作伙伴触达。",
+            cover: "assets/Sheet0-产品真实性诠释.jpg"
+          },
+          {
+            kicker: "02 / 教育初创",
+            title: "创新星河",
+            meta: "2024.07 – 2025.02 · 产品 / 课程经理",
+            stats: [
+              ["12", "团队成员"],
+              ["10,000+", "参与者"]
+            ],
+            description: "学生阶段加入的初创项目。组建并管理 12 人团队，主持 30+ 次项目会议，建立运营 SOP，推动 9 个合作方。",
+            cover: "assets/创新星河3.png"
+          },
+          {
+            kicker: "03 / 餐饮品牌",
+            title: "禄哥的面",
+            coming: true,
+            badge: "筹备中",
+            brandSub: "Chongqing Xiaomian",
+            meta: "重庆小面 · 品牌与店面设计进行中",
+            description: "这是我计划做成的餐饮生意。正在做禄哥的面的店面改造与文化品牌设计：市井风重庆小面，明档现煮。"
+          }
+        ],
+
+        experiences: [
+          {
+            kicker: "01 / 社区与活动",
+            title: "OpenClaw Weekly Meetup — Founder",
+            meta: "2026.03.14 · 北京朝阳",
+            stats: [
+              ["3.14", "北京站"],
+              ["座无虚席", "活动现场"]
+            ],
+            description: "作为 Founder 发起并举办这场线下活动。",
+            cover: "assets/openclaw-meetup-bj.jpg",
+            href: "https://mp.weixin.qq.com/s/vbfyuSITM_s9TQb58Ru4zA"
+          },
+          {
+            kicker: "02 / 海外社媒",
+            title: "MovieBox — 海外社媒实习生",
+            meta: "2025.06 – 2025.09 · 传音控股",
+            stats: [
+              ["2,100+", "本地化内容"],
+              ["10K+", "Facebook 周增粉"],
+              ["15%", "社媒转产品转化率"]
+            ],
+            description: "在 10 人全球团队中协同运营 Instagram、Facebook、TikTok，3 个月产出 13 条爆款内容。"
+          },
+          {
+            kicker: "03 / 商务口译",
+            title: "中国国际渔业博览会 — 商务口译",
+            meta: "2025.10 · 第 28 届中国国际渔业博览会",
+            stats: [
+              ["CN / EN", "双语沟通"]
+            ],
+            description: "为 Cornelis Vrolijk BV 提供商务洽谈、客户会议、产品参观与市场信息沟通支持。"
+          }
+        ],
+
+        projects: [
+          {
+            title: "舞台 LED 视觉设计",
+            result: "《观火》与《流花》 · 两部完整舞台视觉作品",
+            stage: true,
+            cover: "assets/stage-led/guanhuo.jpg",
+            action: "观看作品 ↗",
+            tags: ["舞台视觉", "LED", "动态设计"]
+          }
+        ]
+      },
+
+      en: {
+        tags: [
+          "AI-Native",
+          "Global Communication",
+          "Creative Growth",
+          "GTM Strategy",
+          "Brand Communication",
+          "Content Marketing",
+          "Figma / AI Tools"
+        ],
+
+        mapStops: {
+          cq: { city: "Chongqing", school: "Chongqing No. 8 Secondary School", meta: "High School" },
+          qd: { city: "Qingdao", school: "Ocean University of China", meta: "09/2022 – 07/2026 · BA in English" },
+          hc: { city: "Hsinchu", school: "National Tsing Hua University", meta: "02/2025 – 06/2025 · Exchange, all A grades" },
+          hk: { city: "Hong Kong", school: "The Hong Kong Polytechnic University", meta: "09/2026 – 03/2028 · MABCC" }
+        },
+        roles: [
+          { role: "Public Speaker", cover: "assets/个人成就-英语演讲.jpg", kind: "speaker" },
+          { role: "Event Coordinator", cover: "assets/ouc-centennial.jpg", kind: "coordinator" },
+          { role: "Singer", cover: "assets/歌手照片.jpg", kind: "singer" }
+        ],
+        timeline: [
+          ["HIGH SCHOOL", "Chongqing No. 8 Secondary School", "High School"],
+          ["09/2022 – 07/2026", "Ocean University of China", "BA in English"],
+          ["02/2025 – 06/2025", "National Tsing Hua University", "Department of Foreign Languages and Literature · Exchange Programme · All A Grades"],
+          ["09/2026 – 03/2028", "The Hong Kong Polytechnic University", "MABCC · Bilingual Corporate Communication"]
+        ],
+
+        awards: [
+          [
+            "Arts & Culture",
+            [
+              "Campus Singer Competition",
+              "University Arts Ensemble activities",
+              "Xiaomi × Harry Potter campaign"
+            ]
+          ],
+          [
+            "Business Practice",
+            [
+              "Sheet0 Product Hunt #1 launch",
+              "MovieBox global social-media growth",
+              "Brilliant Star River entrepreneurship project"
+            ]
+          ],
+          [
+            "Language & Communication",
+            [
+              "BA background in English",
+              "Interpreter at the 28th China Fisheries & Seafood Expo",
+              "Supported Cornelis Vrolijk BV"
+            ]
+          ]
+        ],
+
+        startups: [
+          {
+            kicker: "01 / AI SaaS",
+            title: "Sheet0",
+            meta: "10/2025 – 04/2026 · Heliopause Technology, Beijing · Start-up GTM Intern",
+            stats: [
+              ["#1", "Product of the Day"],
+              ["600", "Upvotes"]
+            ],
+            description: "Supported Sheet0's first Product Hunt launch, reaching #1 Product of the Day with 600 upvotes, and led growth content plus influencer outreach.",
+            cover: "assets/Sheet0-产品真实性诠释.jpg"
+          },
+          {
+            kicker: "02 / EDUCATION START-UP",
+            title: "Brilliant Star River",
+            meta: "07/2024 – 02/2025 · Product / curriculum manager",
+            stats: [
+              ["12", "Team members"],
+              ["10,000+", "Participants"]
+            ],
+            description: "A start-up I joined as a student. I built and managed a 12-member team, chaired 30+ project meetings, created operating SOPs and secured nine partnerships.",
+            cover: "assets/创新星河3.png"
+          },
+          {
+            kicker: "03 / HOSPITALITY BRAND",
+            title: "禄哥的面",
+            coming: true,
+            badge: "Coming next",
+            brandSub: "Chongqing Xiaomian",
+            meta: "Chongqing xiaomian · brand and shop design in progress",
+            description: "A dining business I plan to build. I am working on the shop fit-out and cultural brand design for 禄哥的面, a Chongqing xiaomian shop with a street-market feel and an open kitchen."
+          }
+        ],
+
+        experiences: [
+          {
+            kicker: "01 / COMMUNITY",
+            title: "OpenClaw Weekly Meetup — Founder",
+            meta: "14 March 2026 · Chaoyang, Beijing",
+            stats: [
+              ["3.14", "Beijing meetup"],
+              ["Packed", "House"]
+            ],
+            description: "Founded and hosted this offline meetup.",
+            cover: "assets/openclaw-meetup-bj.jpg",
+            href: "https://mp.weixin.qq.com/s/vbfyuSITM_s9TQb58Ru4zA"
+          },
+          {
+            kicker: "02 / SOCIAL MEDIA",
+            title: "MovieBox — Global Social Media Intern",
+            meta: "06/2025 – 09/2025 · Transsion Holdings",
+            stats: [
+              ["2,100+", "Localized contents"],
+              ["10K+", "Weekly Facebook growth"],
+              ["15%", "Social-to-product conversion"]
+            ],
+            description: "Co-managed Instagram, Facebook and TikTok in a 10-person global team, with 13 viral posts in three months."
+          },
+          {
+            kicker: "03 / INTERPRETING",
+            title: "China Fisheries & Seafood Expo — Interpreter",
+            meta: "10/2025 · 28th China Fisheries & Seafood Expo",
+            stats: [
+              ["CN / EN", "Bilingual communication"]
+            ],
+            description: "Facilitated business negotiations, client meetings, product tours and market-information exchange for Cornelis Vrolijk BV."
+          }
+        ],
+
+        projects: [
+          {
+            title: "Stage LED Visual Design",
+            result: "Guan Huo & Liu Hua · Two full-length stage visuals",
+            stage: true,
+            cover: "assets/stage-led/guanhuo.jpg",
+            action: "Watch the films ↗",
+            tags: ["Stage Visuals", "LED", "Motion Design"]
+          }
+        ]
+      }
+    };
+
+    const traditionalCharacters = {
+      simplified: "与业个为习书于产从优伙会传体关内写击创务动区华协单历参双发变号员响团园国图场复奖学实对届带并庆张归当录径战执拥择换据数术机杂条来构标档桥欢毕沟涂渔点独画盖硕签简红线组经绩续维编网群联胶艺获营蓝观览触计让议讯记设译语请读谈负责贴赛践转载辑达运连选销长间队际页项预题风验鸦",
+      traditional: "與業個為習書於產從優夥會傳體關內寫擊創務動區華協單歷參雙發變號員響團園國圖場復獎學實對屆帶並慶張歸當錄徑戰執擁擇換據數術機雜條來構標檔橋歡畢溝塗漁點獨畫蓋碩籤簡紅線組經績續維編網羣聯膠藝獲營藍觀覽觸計讓議訊記設譯語請讀談負責貼賽踐轉載輯達運連選銷長間隊際頁項預題風驗鴉"
+    };
+
+    const traditionalCharacterMap = new Map(
+      [...traditionalCharacters.simplified].map((character, index) => [
+        character,
+        [...traditionalCharacters.traditional][index]
+      ])
+    );
+
+    function toTraditional(value) {
+      if (typeof value === "string") {
+        return [...value]
+          .map(character => traditionalCharacterMap.get(character) || character)
+          .join("")
+          .replaceAll("舞台", "舞臺")
+          .replaceAll("聯系", "聯繫")
+          .replaceAll("復制", "複製")
+          .replaceAll("雜志", "雜誌")
+          .replaceAll("客户", "客戶")
+          .replaceAll("社羣", "社群")
+          .replaceAll("周增粉", "週增粉");
+      }
+
+      if (Array.isArray(value)) {
+        return value.map(toTraditional);
+      }
+
+      if (value && typeof value === "object") {
+        return Object.fromEntries(
+          Object.entries(value).map(([key, item]) => [key, toTraditional(item)])
+        );
+      }
+
+      return value;
+    }
+
+    text.zhHant = toTraditional(text.zh);
+    data.zhHant = toTraditional(data.zh);
+
+    function detectLanguage() {
+      const savedLanguage = localStorage.getItem("vivi-language");
+      if (["zh", "zhHant", "en"].includes(savedLanguage)) return savedLanguage;
+
+      const browserLanguage = (navigator.language || "en").toLowerCase();
+      if (/^zh-(tw|hk|mo)|hant/.test(browserLanguage)) return "zhHant";
+      return browserLanguage.startsWith("zh") ? "zh" : "en";
+    }
+
+    let lang = detectLanguage();
+    let revealObserver = null;
+
+    function renderDynamicContent() {
+      const current = data[lang];
+
+      document.getElementById("aboutTags").innerHTML = current.tags
+        .map(item => `<span class="tag">${item}</span>`)
+        .join("");
+
+      renderEduMap();
+
+      document.getElementById("roleGrid").innerHTML = current.roles
+        .map(item => `
+          <article class="role-poster">
+            <div class="role-poster-art role-${item.kind}">
+              <img src="${item.cover}" alt="${item.role}" loading="lazy" />
+              <span class="work-mask" aria-hidden="true"></span>
+              <div class="role-caption">
+                <h3>${item.role}</h3>
+              </div>
+            </div>
+          </article>
+        `)
+        .join("");
+
+      document.getElementById("experienceGrid").innerHTML = current.experiences
+        .map(item => {
+          const body = `
+              ${item.cover ? `<img src="${item.cover}" alt="" loading="lazy" />` : `<span class="exp-poster-ghost" aria-hidden="true">${item.stats[0][0]}</span>`}
+              <span class="work-mask" aria-hidden="true"></span>
+              <div class="exp-poster-caption">
+                <h3>${item.title}</h3>
+              </div>
+            `;
+          const art = item.href
+            ? `<a class="exp-poster-art" href="${item.href}" target="_blank" rel="noopener">${body}</a>`
+            : `<div class="exp-poster-art">${body}</div>`;
+          return `<article class="exp-poster${item.cover ? "" : " is-type"}">${art}</article>`;
+        })
+        .join("");
+
+      syncExperienceSlider();
+
+      document.getElementById("portfolioGrid").innerHTML = current.projects
+        .map(item => `
+          <article class="portfolio-frame reveal">
+            ${item.stage ? `<button class="work-cover stage-card-button" data-stage-case aria-haspopup="dialog" aria-label="${item.action}"><img class="stage-cover" src="${item.cover}" alt="" loading="lazy" /><span class="work-mask" aria-hidden="true"></span><span class="work-caption"><h3>${item.title}</h3><p>${item.result}</p></span><span class="work-play">▶ ${item.action}</span></button>` : `<div class="work-cover"><img src="${item.cover}" alt="" loading="lazy" /><span class="work-mask" aria-hidden="true"></span><span class="work-caption"><h3>${item.title}</h3><p>${item.result}</p></span></div>`}
+
+            <div class="placeholder-tags">
+              ${item.tags.map(tag => `<span>${tag}</span>`).join("")}
+            </div>
+          </article>
+        `)
+        .join("");
+
+      const startupGrid = document.getElementById("startupGrid");
+      if (startupGrid && current.startups) {
+        startupGrid.innerHTML = current.startups.map(item => {
+          const stats = (item.stats || [])
+            .map(([number, label]) => `<div><strong>${number}</strong><span>${label}</span></div>`)
+            .join("");
+          const art = item.cover
+            ? `<div class="startup-art"><img src="${item.cover}" alt="${item.title}" loading="lazy" /></div>`
+            : `<div class="startup-art"><span class="startup-badge">${item.badge}</span><span class="startup-brand">${item.title}</span><span class="startup-brand-sub">${item.brandSub || ""}</span></div>`;
+          return `<article class="startup-card reveal${item.coming ? " is-coming" : ""}">${art}<div class="startup-body"><span class="startup-kicker">${item.kicker}</span><h3>${item.title}</h3><p class="startup-meta">${item.meta}</p><p class="startup-desc">${item.description}</p>${stats ? `<div class="startup-stats">${stats}</div>` : ""}</div></article>`;
+        }).join("");
+      }
+
+      observeReveals();
+    }
+
+    function setLanguage() {
+      const dictionary = text[lang];
+
+      document.documentElement.lang = {
+        zh: "zh-CN",
+        zhHant: "zh-HK",
+        en: "en"
+      }[lang];
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (dictionary[key]) {
+          element.innerHTML = dictionary[key];
+        }
+      });
+
+      document.getElementById("languageButton").textContent = {
+        zh: "繁",
+        zhHant: "EN",
+        en: "简"
+      }[lang];
+
+      const languageButtonLabel = {
+        zh: "切换至繁体中文",
+        zhHant: "切換至 English",
+        en: "Switch to Simplified Chinese"
+      }[lang];
+      document.getElementById("languageButton").title = languageButtonLabel;
+      document.getElementById("languageButton").setAttribute("aria-label", languageButtonLabel);
+
+      document.getElementById("musicButton").title = {
+        zh: "播放 / 暂停 Lo-fi 咖啡厅氛围音乐",
+        zhHant: "播放 / 暫停 Lo-fi 咖啡廳氛圍音樂",
+        en: "Play / pause lo-fi café ambience"
+      }[lang];
+
+      const expPrev = document.getElementById("expPrev");
+      const expNext = document.getElementById("expNext");
+      if (expPrev && dictionary.expPrev) {
+        expPrev.setAttribute("aria-label", dictionary.expPrev);
+        expPrev.title = dictionary.expPrev;
+      }
+      if (expNext && dictionary.expNext) {
+        expNext.setAttribute("aria-label", dictionary.expNext);
+        expNext.title = dictionary.expNext;
+      }
+
+      renderDynamicContent();
+      localStorage.setItem("vivi-language", lang);
+    }
+
+    document.getElementById("languageButton").addEventListener("click", () => {
+      const languageOrder = ["zh", "zhHant", "en"];
+      lang = languageOrder[(languageOrder.indexOf(lang) + 1) % languageOrder.length];
+      setLanguage();
+    });
+
+    /* ========================================================
+       SCROLL REVEAL
+    ======================================================== */
+    function observeReveals() {
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      document.querySelectorAll(".reveal:not(.show)").forEach(element => {
+        revealObserver.observe(element);
+      });
+    }
+
+    /* ========================================================
+       HERO SCROLL TRANSITION
+    ======================================================== */
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const homeAboutFlow = document.getElementById("homeAboutFlow");
+    const homeSection = document.getElementById("home");
+    const aboutSection = document.getElementById("about");
+    const heroCopy = homeSection.querySelector(".hero-copy");
+    const heroArtboard = homeSection.querySelector(".hero-artboard");
+    let heroMotionFrame = 0;
+
+    function updateHeroMotion() {
+      heroMotionFrame = 0;
+
+      if (reducedMotionQuery.matches) {
+        heroCopy.style.removeProperty("transform");
+        heroCopy.style.removeProperty("opacity");
+        heroArtboard.style.removeProperty("transform");
+        heroArtboard.style.removeProperty("opacity");
+        homeSection.style.removeProperty("--hero-backdrop-opacity");
+        homeSection.classList.remove("is-open");
+        aboutSection.style.removeProperty("transform");
+        aboutSection.style.removeProperty("opacity");
+        return;
+      }
+
+      const width = window.innerWidth;
+      const isPhone = width <= 680;
+      const isTablet = width <= 980;
+      const travel = Math.max(homeSection.offsetHeight, window.innerHeight);
+      const rawProgress = Math.min(Math.max((window.scrollY - homeAboutFlow.offsetTop) / travel, 0), 1);
+      const progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
+      const aboutRawProgress = Math.min(Math.max((rawProgress - 0.08) / 0.82, 0), 1);
+      const aboutProgress = 1 - Math.pow(1 - aboutRawProgress, 3);
+      const copyDistance = Math.min(width * (isPhone ? 0.12 : isTablet ? 0.18 : 0.32), isPhone ? 72 : isTablet ? 180 : 520);
+      const artDistance = Math.min(width * (isPhone ? 0.11 : isTablet ? 0.16 : 0.27), isPhone ? 68 : isTablet ? 170 : 430);
+      const opacity = 1 - progress;
+
+      heroCopy.style.transform = `translate3d(${-copyDistance * progress}px, 0, 0)`;
+      heroCopy.style.opacity = opacity;
+      heroArtboard.style.transform = `translate3d(${artDistance * progress}px, 0, 0)`;
+      heroArtboard.style.opacity = opacity;
+      homeSection.style.setProperty("--hero-backdrop-opacity", opacity.toFixed(3));
+      homeSection.classList.toggle("is-open", rawProgress > 0.78);
+      aboutSection.style.transform = `translate3d(0, ${(1 - aboutProgress) * 72}px, 0)`;
+      aboutSection.style.opacity = 0.18 + aboutProgress * 0.82;
+    }
+
+    function queueHeroMotion() {
+      if (!heroMotionFrame) {
+        heroMotionFrame = requestAnimationFrame(updateHeroMotion);
+      }
+    }
+
+    window.addEventListener("scroll", queueHeroMotion, { passive: true });
+    window.addEventListener("resize", queueHeroMotion);
+    reducedMotionQuery.addEventListener("change", queueHeroMotion);
+    queueHeroMotion();
+
+    /* ========================================================
+       ABOUT COUNTER
+    ======================================================== */
+    let counterStarted = false;
+
+    function formatNumber(value) {
+      return value >= 1000 ? value.toLocaleString("en-US") : value;
+    }
+
+    function runCounters() {
+      if (counterStarted) return;
+      counterStarted = true;
+
+      document.querySelectorAll("[data-count]").forEach(element => {
+        const target = Number(element.dataset.count);
+        const prefix = element.dataset.prefix || "";
+        const suffix = element.dataset.suffix || "";
+
+        if (reducedMotionQuery.matches) {
+          element.textContent = target === 1
+            ? "#1"
+            : target === 10000
+              ? "10K+"
+              : `${prefix}${formatNumber(target)}${suffix}`;
+          return;
+        }
+
+        const startTime = performance.now();
+        const duration = 1200;
+
+        function updateCounter(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const easedProgress = 1 - Math.pow(1 - progress, 3);
+          const number = Math.floor(target * easedProgress);
+
+          if (target === 1) {
+            element.textContent = "#1";
+          } else if (target === 10000) {
+            element.textContent = progress === 1
+              ? "10K+"
+              : `${Math.max(1, Math.floor(number / 1000))}K+`;
+          } else {
+            element.textContent = `${prefix}${formatNumber(number)}${suffix}`;
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+      });
+    }
+
+    const achievementStage = document.getElementById("achievementStage");
+    const achievementStrip = document.getElementById("achievementStrip");
+    const achievementObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          achievementStrip.classList.add("is-visible");
+          runCounters();
+          achievementObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.25
+    });
+
+    achievementObserver.observe(achievementStage);
+
+    /* ========================================================
+       NAVIGATION
+    ======================================================== */
+    const nav = document.getElementById("nav");
+    const backTop = document.getElementById("backTop");
+    const navLinks = document.getElementById("navLinks");
+    const navItems = document.querySelectorAll(".nav-links a");
+    const sections = document.querySelectorAll("section[id]");
+
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("scrolled", window.scrollY > 10);
+      backTop.classList.toggle("show", window.scrollY > 500);
+
+      let activeSection = "home";
+
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          activeSection = section.id;
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.toggle(
+          "active",
+          item.getAttribute("href") === `#${activeSection}`
+        );
+      });
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    document.getElementById("menuButton").addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navItems.forEach(item => {
+      item.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    /* ========================================================
+       RESUME MODAL
+    ======================================================== */
+    const resumeModal = document.getElementById("resumeModal");
+
+    document.getElementById("resumeButton").addEventListener("click", () => {
+      resumeModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    });
+
+    function closeResumeModal() {
+      resumeModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeResumeModal);
+
+    resumeModal.addEventListener("click", event => {
+      if (event.target === resumeModal) {
+        closeResumeModal();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeResumeModal();
+      }
+    });
+
+    /* ========================================================
+       ITERATION LOG
+    ======================================================== */
+    const iterationBar = document.getElementById("iterationBar");
+
+    document.getElementById("iterationToggle").addEventListener("click", () => {
+      iterationBar.classList.toggle("open");
+    });
+
+    /* ========================================================
+       WECHAT COPY
+    ======================================================== */
+    document.getElementById("wechatButton").addEventListener("click", async () => {
+      const wechatId = "Whenwezhang3";
+      const notice = document.getElementById("copyNotice");
+
+      try {
+        await navigator.clipboard.writeText(wechatId);
+        notice.textContent = text[lang].copied;
+      } catch (error) {
+        notice.textContent = text[lang].copyFail;
+      }
+    });
+
+    /* ========================================================
+       LO-FI CAFÉ AUDIO
+    ======================================================== */
+    let audioContext = null;
+    let audioMaster = null;
+    let vinylNoise = null;
+    let audioTimer = null;
+    let musicPlaying = false;
+
+    function playNote(frequency, startTime, duration, volume) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+
+      filter.type = "lowpass";
+      filter.frequency.value = 1200;
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.2);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      oscillator.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioMaster);
+
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration + 0.1);
+    }
+
+    function createVinylNoise() {
+      const seconds = 3;
+      const buffer = audioContext.createBuffer(
+        1,
+        audioContext.sampleRate * seconds,
+        audioContext.sampleRate
+      );
+
+      const channel = buffer.getChannelData(0);
+
+      for (let index = 0; index < channel.length; index++) {
+        const crackle = Math.random() > 0.997
+          ? (Math.random() * 2 - 1) * 0.14
+          : 0;
+
+        channel[index] = (Math.random() * 2 - 1) * 0.014 + crackle;
+      }
+
+      const source = audioContext.createBufferSource();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+
+      source.buffer = buffer;
+      source.loop = true;
+
+      filter.type = "lowpass";
+      filter.frequency.value = 850;
+
+      gain.gain.value = 0.05;
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioMaster);
+
+      source.start();
+
+      return source;
+    }
+
+    function scheduleLofiPhrase() {
+      if (!musicPlaying) return;
+
+      const now = audioContext.currentTime + 0.1;
+
+      const chords = [
+        [196, 246.94, 293.66, 369.99],
+        [174.61, 220, 261.63, 329.63],
+        [220, 261.63, 329.63, 392],
+        [196, 233.08, 293.66, 349.23]
+      ];
+
+      const chord = chords[Math.floor(Math.random() * chords.length)];
+
+      chord.forEach((frequency, index) => {
+        playNote(frequency, now + index * 0.05, 2.7, 0.011);
+      });
+
+      playNote(chord[0] / 2, now, 2.9, 0.017);
+
+      audioTimer = setTimeout(scheduleLofiPhrase, 3400);
+    }
+
+    document.getElementById("musicButton").addEventListener("click", async () => {
+      const musicButton = document.getElementById("musicButton");
+
+      if (!musicPlaying) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        await audioContext.resume();
+
+        audioMaster = audioContext.createGain();
+        audioMaster.gain.value = 0.3;
+        audioMaster.connect(audioContext.destination);
+
+        vinylNoise = createVinylNoise();
+        musicPlaying = true;
+
+        musicButton.textContent = "♫";
+        scheduleLofiPhrase();
+      } else {
+        musicPlaying = false;
+
+        clearTimeout(audioTimer);
+
+        if (vinylNoise) {
+          vinylNoise.stop();
+        }
+
+        if (audioContext) {
+          await audioContext.close();
+        }
+
+        audioContext = null;
+        audioMaster = null;
+        vinylNoise = null;
+
+        musicButton.textContent = "♪";
+      }
+    });
+
+
+
+    /* ========================================================
+       EDUCATION MAP
+    ======================================================== */
+    const EDU_MAP = {
+      viewBox: "0 0 1000 700",
+      width: 1000,
+      height: 700,
+      land: ["M347.5,600.8L312.2,614.1L278.6,605.5L277.4,581.7L297.6,569.2L342.3,561.5L365.8,562.1L375.0,572.7L357.0,584.8L347.5,600.8Z", "M1056.0,-257.8L1127.2,-249.0L1175.6,-229.3L1192.2,-203.4L1254.4,-203.4L1289.8,-214.3L1357.4,-222.4L1335.9,-197.5L1320.1,-187.4L1306.0,-157.2L1278.5,-130.3L1228.9,-135.2L1193.8,-125.4L1204.5,-101.8L1198.6,-69.1L1177.7,-68.4L1178.0,-54.4L1151.6,-70.7L1135.3,-55.2L1072.1,-43.3L1078.5,-28.7L1043.2,-29.7L1023.7,-38.4L995.6,-18.8L950.5,-3.9L917.2,13.8L860.0,21.8L829.9,34.7L785.9,42.3L807.6,29.5L799.0,18.7L831.4,0.1L809.8,-14.3L774.2,-4.6L728.0,14.6L702.8,32.5L662.7,33.8L641.8,46.7L663.4,65.4L696.8,69.9L698.2,82.3L730.6,90.4L776.4,70.6L812.7,81.4L839.2,82.1L845.8,96.6L787.9,104.3L768.8,119.2L729.0,133.1L708.0,152.4L752.0,167.6L768.1,194.8L793.0,220.1L820.8,241.3L820.1,261.8L794.4,269.4L804.2,284.1L828.3,292.7L822.0,315.2L811.6,337.1L788.8,339.5L758.9,369.4L725.8,405.7L687.8,438.7L631.5,464.2L574.6,487.4L528.5,490.6L503.5,502.8L489.4,493.9L466.2,507.6L409.1,521.4L365.8,525.7L351.8,554.9L329.1,556.5L318.4,536.4L328.1,525.7L273.2,516.9L253.9,521.4L212.7,514.2L193.2,503.0L199.7,487.1L162.3,482.0L142.6,471.7L107.7,486.4L67.9,489.6L35.3,489.5L13.3,496.2L-7.9,500.2L-1.7,531.8L-23.5,531.1L-27.2,524.6L-28.4,513.2L-58.4,521.2L-76.1,516.1L-106.5,505.8L-94.6,482.8L-120.5,477.5L-130.3,452.0L-173.4,456.6L-168.5,423.8L-129.8,400.8L-128.1,378.0L-129.3,356.9L-147.2,350.3L-160.9,334.0L-184.8,336.1L-228.9,331.9L-215.1,320.3L-234.3,303.2L-263.4,314.8L-297.8,308.0L-344.9,325.6L-382.1,346.1L-415.1,349.6L-433.0,342.2L-454.7,341.5L-483.9,335.1L-506.0,342.1L-533.1,362.6L-536.5,340.9L-561.4,346.7L-609.1,344.0L-655.4,337.7L-688.6,325.5L-720.4,320.1L-734.1,306.8L-757.1,302.9L-798.4,284.9L-831.2,276.4L-848.2,283.0L-905.0,263.7L-945.2,246.2L-956.7,215.7L-927.3,219.4L-926.0,205.3L-942.3,191.2L-938.1,168.7L-982.1,136.3L-1049.4,125.1L-1061.5,103.9L-1091.7,91.0L-1099.0,83.1L-1105.1,67.3L-1103.7,56.6L-1128.6,50.3L-1142.0,53.1L-1152.4,27.5L-1140.7,21.2L-1146.4,14.7L-1107.3,1.7L-1079.0,-3.7L-1035.7,-0.0L-1020.3,-17.7L-967.8,-20.9L-953.2,-31.9L-888.8,-46.9L-883.0,-53.1L-886.3,-68.9L-858.2,-76.1L-895.0,-124.0L-814.0,-135.1L-793.0,-141.2L-763.5,-190.7L-682.4,-181.6L-659.6,-194.1L-657.7,-221.8L-623.7,-224.4L-592.5,-242.8L-576.5,-245.0L-565.8,-225.7L-531.4,-211.1L-473.1,-200.7L-444.8,-178.5L-460.6,-146.2L-445.9,-134.2L-397.2,-129.5L-342.2,-125.6L-292.7,-108.4L-267.4,-105.4L-248.8,-79.9L-224.8,-63.5L-179.7,-64.1L-95.3,-57.9L-40.9,-61.8L-0.5,-57.7L60.0,-40.9L109.5,-40.9L127.7,-32.3L175.3,-47.2L241.4,-56.7L302.7,-57.8L350.5,-67.5L379.9,-82.3L408.5,-91.6L401.9,-100.7L388.8,-111.3L410.3,-129.1L433.3,-126.6L475.3,-121.0L516.1,-135.7L578.5,-146.4L608.5,-164.7L637.3,-172.5L696.7,-176.2L729.0,-173.1L733.4,-182.9L696.4,-202.2L663.5,-211.0L632.1,-200.8L591.7,-205.1L568.6,-201.6L558.0,-212.9L586.9,-240.5L606.9,-261.4L656.0,-250.9L713.6,-268.4L713.2,-280.5L750.2,-309.8L772.9,-318.7L772.4,-333.9L750.0,-340.5L783.8,-354.3L834.6,-359.2L888.8,-360.0L950.1,-351.8L986.0,-341.6L1011.3,-313.7L1026.6,-301.8L1040.9,-284.9L1056.0,-257.8Z", "M815.5,442.9L790.8,487.2L773.3,509.8L751.7,486.5L747.1,466.0L771.1,438.9L803.9,418.0L822.6,426.2L815.5,442.9Z"],
+      route: "M192.5,300.1 Q495.4,140.3 758.4,120.4 Q860.3,276.0 782.2,431.5 Q800.3,286.0 758.4,120.4 Q671.3,330.3 504.2,500.2",
+      stops: {"cq": [192.5, 300.1], "qd": [758.4, 120.4], "hc": [782.2, 431.5], "hk": [504.2, 500.2]},
+      anchors: { cq: "left", qd: "left", hc: "right", hk: "below" }
+    };
+    let eduMapSeen = false;
+    let eduMapObserver = null;
+
+    function renderEduMap() {
+      const wrap = document.getElementById("eduMap");
+      if (!wrap) return;
+      const stops = data[lang].mapStops;
+      const land = EDU_MAP.land.map(d => `<path class="edu-land" d="${d}"></path>`).join("");
+      const dots = Object.entries(EDU_MAP.stops).map(([id, pt]) =>
+        `<circle class="edu-stop-dot" data-stop="${id}" cx="${pt[0]}" cy="${pt[1]}" r="6.5"></circle>`
+      ).join("");
+      const pins = Object.entries(EDU_MAP.stops).map(([id, pt]) => {
+        const item = stops[id];
+        const anchor = EDU_MAP.anchors[id];
+        const left = (pt[0] / EDU_MAP.width) * 100;
+        const top = (pt[1] / EDU_MAP.height) * 100;
+        return `<div class="edu-pin" data-stop="${id}" data-anchor="${anchor}" style="left:${left}%;top:${top}%"><span class="city">${item.city}</span><span class="school">${item.school}</span></div>`;
+      }).join("");
+
+      wrap.innerHTML = `
+        <svg viewBox="${EDU_MAP.viewBox}" role="img" aria-labelledby="eduMapTitle">
+          <title id="eduMapTitle">${text[lang].timelineTitle}</title>
+          <g>${land}</g>
+          <path id="eduRoute" class="edu-route" d="${EDU_MAP.route}"></path>
+          <g>${dots}</g>
+          <circle id="eduTraveler" r="7.5" cx="${EDU_MAP.stops.cq[0]}" cy="${EDU_MAP.stops.cq[1]}"></circle>
+        </svg>
+        ${pins}
+      `;
+
+      if (eduMapSeen) {
+        wrap.classList.add("is-complete");
+        wrap.querySelectorAll(".edu-pin").forEach(pin => pin.classList.add("is-on"));
+        const path = wrap.querySelector("#eduRoute");
+        if (path) {
+          const len = path.getTotalLength();
+          const end = path.getPointAtLength(len);
+          const traveler = wrap.querySelector("#eduTraveler");
+          traveler.setAttribute("cx", end.x);
+          traveler.setAttribute("cy", end.y);
+        }
+        return;
+      }
+
+      if (eduMapObserver) eduMapObserver.disconnect();
+      eduMapObserver = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        eduMapObserver.disconnect();
+        animateEduMap(wrap);
+      }, { threshold: 0.32 });
+      eduMapObserver.observe(wrap);
+    }
+
+    function animateEduMap(wrap) {
+      const path = wrap.querySelector("#eduRoute");
+      const traveler = wrap.querySelector("#eduTraveler");
+      if (!path) return;
+      const len = path.getTotalLength();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const checkpoints = [
+        [0.01, "cq"],
+        [0.26, "qd"],
+        [0.54, "hc"],
+        [0.88, "hk"]
+      ];
+
+      function showPin(id) {
+        const pin = wrap.querySelector('.edu-pin[data-stop="' + id + '"]');
+        if (pin) pin.classList.add("is-on");
+      }
+
+      if (reduce) {
+        wrap.classList.add("is-complete");
+        wrap.querySelectorAll(".edu-pin").forEach(pin => pin.classList.add("is-on"));
+        const end = path.getPointAtLength(len);
+        traveler.setAttribute("cx", end.x);
+        traveler.setAttribute("cy", end.y);
+        eduMapSeen = true;
+        return;
+      }
+
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len);
+      wrap.classList.add("is-drawn");
+      const dur = 3400;
+      const start = performance.now();
+      const shown = new Set();
+
+      function frame(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        path.style.strokeDashoffset = String(len * (1 - e));
+        const pt = path.getPointAtLength(len * e);
+        traveler.setAttribute("cx", pt.x);
+        traveler.setAttribute("cy", pt.y);
+        checkpoints.forEach(([at, id]) => {
+          if (e >= at && !shown.has(id)) {
+            shown.add(id);
+            showPin(id);
+          }
+        });
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          eduMapSeen = true;
+          wrap.classList.add("is-complete");
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ========================================================
+       EXPERIENCE SLIDER
+    ======================================================== */
+    const experienceWindow = document.getElementById("experienceWindow");
+    const expPrev = document.getElementById("expPrev");
+    const expNext = document.getElementById("expNext");
+    let experienceIndex = 0;
+    let experienceBound = false;
+
+    function experienceStep() {
+      const track = document.getElementById("experienceGrid");
+      const poster = track && track.querySelector(".exp-poster");
+      if (!track || !poster) return 0;
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      return poster.getBoundingClientRect().width + gap;
+    }
+
+    function experienceMaxIndex() {
+      const track = document.getElementById("experienceGrid");
+      const posters = track ? track.querySelectorAll(".exp-poster") : [];
+      const step = experienceStep();
+      if (!experienceWindow || !step || !posters.length) return 0;
+      const visible = experienceWindow.clientWidth / step;
+      return Math.max(0, Math.ceil(posters.length - visible));
+    }
+
+    function goExperience(index, animate) {
+      const track = document.getElementById("experienceGrid");
+      if (!track || !experienceWindow) return;
+      const max = experienceMaxIndex();
+      experienceIndex = Math.max(0, Math.min(index, max));
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.style.transition = (animate !== false && !reduce)
+        ? "transform 0.45s cubic-bezier(.22,.61,.36,1)"
+        : "none";
+      track.style.transform = "translateX(" + (-experienceIndex * experienceStep()) + "px)";
+      if (expPrev) expPrev.disabled = experienceIndex <= 0;
+      if (expNext) expNext.disabled = experienceIndex >= max;
+      experienceWindow.classList.toggle("is-end", experienceIndex >= max);
+    }
+
+    function syncExperienceSlider() {
+      goExperience(0, false);
+      if (experienceBound || !experienceWindow) return;
+      experienceBound = true;
+
+      expPrev.addEventListener("click", () => goExperience(experienceIndex - 1));
+      expNext.addEventListener("click", () => goExperience(experienceIndex + 1));
+
+      let dragging = false;
+      let startX = 0;
+      let startIndex = 0;
+      let deltaX = 0;
+
+      experienceWindow.addEventListener("pointerdown", event => {
+        if (event.button !== 0 || event.target.closest("a")) return;
+        dragging = true;
+        startX = event.clientX;
+        startIndex = experienceIndex;
+        deltaX = 0;
+        experienceWindow.classList.add("is-dragging");
+        document.getElementById("experienceGrid").style.transition = "none";
+        experienceWindow.setPointerCapture(event.pointerId);
+      });
+
+      experienceWindow.addEventListener("pointermove", event => {
+        if (!dragging) return;
+        deltaX = event.clientX - startX;
+        const track = document.getElementById("experienceGrid");
+        track.style.transform = "translateX(" + (-startIndex * experienceStep() + deltaX) + "px)";
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        experienceWindow.classList.remove("is-dragging");
+        const threshold = experienceStep() * 0.18;
+        if (deltaX < -threshold) goExperience(startIndex + 1);
+        else if (deltaX > threshold) goExperience(startIndex - 1);
+        else goExperience(startIndex);
+        deltaX = 0;
+      }
+
+      experienceWindow.addEventListener("pointerup", endDrag);
+      experienceWindow.addEventListener("pointercancel", endDrag);
+
+      window.addEventListener("resize", () => goExperience(experienceIndex, false));
+    }
+
+    /* ========================================================
+       INITIALIZE
+    ======================================================== */
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setLanguage();
+  </script>
+  <script src="assets/sheet0-case.js" defer></script>
+  <script src="assets/surveys.js" defer></script>
+  <script src="assets/stage-case.js" defer></script>
+  <script src="assets/portfolio-library-data.js" defer></script>
+  <script src="assets/portfolio-library.js" defer></script>
+  <script src="assets/river-case.js" defer></script>
+  <script src="assets/pathways-gallery.js" defer></script>
 </body>
 </html>

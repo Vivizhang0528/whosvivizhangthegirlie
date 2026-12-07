@@ -1,0 +1,14 @@
+.pathways-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+.pathways-card { border: 1px solid var(--line); background: white; min-width: 0; }
+.pathways-card > button { display: block; width: 100%; position: relative; padding: 0; border: 0; background: #edf4fc; }
+.pathways-card > button img { display: block; width: 100%; height: 260px; object-fit: contain; }
+.pathways-card > button > span { display: block; padding: 10px 16px; background: var(--blue); color: white; text-align: right; font-size: 13px; }
+.pathways-card-copy { padding: 20px; }
+.pathways-card h3 { margin: 12px 0; font-size: 22px; }
+.pathways-card p { margin: 0; line-height: 1.7; font-size: 14px; color: var(--muted); }
+.pathways-card button:focus-visible { outline: 3px solid #1678bc; outline-offset: 4px; }
+.pathways-dialog figure { margin: 20px; text-align: center; }
+.pathways-dialog figure img { width: 100%; height: calc(100dvh - 170px); object-fit: contain; }
+.pathways-dialog figcaption { padding: 16px; line-height: 1.5; }
+.pathways-dialog h3 { margin: 0; }
+@media(max-width: 780px) { .pathways-gallery { grid-template-columns: 1fr; } .pathways-card > button img { height: 300px; } }
