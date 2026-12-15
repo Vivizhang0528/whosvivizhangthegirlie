@@ -65,7 +65,7 @@
 .library-viewer iframe { height: 70dvh; }
 .library-preview {
   position: relative;
-  margin-top: 16px;
+  box-sizing: border-box;
   overflow: hidden;
 }
 .library-preview img {

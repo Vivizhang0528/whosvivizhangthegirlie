@@ -117,6 +117,18 @@ window.portfolioLibrary = [
     "cover": "assets/library/cover-marketing.jpg",
     "files": [
       {
+        "title": "Kotex: Weibo Ad Copy and Purchase Intention",
+        "url": "assets/library/presentations/kotex-weibo.pdf",
+        "type": "application/pdf",
+        "preview": "assets/library/presentations/kotex-weibo.jpg"
+      },
+      {
+        "title": "OpenRice: Does Paying More Mean Better Value?",
+        "url": "assets/library/presentations/openrice-buffets.pdf",
+        "type": "application/pdf",
+        "preview": "assets/library/presentations/openrice-buffets.jpg"
+      },
+      {
         "id": "15FONjk7n0SYiqBZ2KwA6mVJLKz2CVUS4",
         "title": "Academic research on Chinese Social Media from sinologists.pdf",
         "url": "https://drive.google.com/file/d/15FONjk7n0SYiqBZ2KwA6mVJLKz2CVUS4/view?usp=drivesdk",
