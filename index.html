@@ -2550,7 +2550,7 @@
 
       if (value && typeof value === "object") {
         return Object.fromEntries(
-          Object.entries(value).map(([key, item]) => [key, toTraditional(item)])
+          Object.entries(value).map(([key, item]) => [key, key === "cover" || key === "href" ? item : toTraditional(item)])
         );
       }
 

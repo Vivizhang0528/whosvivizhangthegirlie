@@ -40,6 +40,7 @@
   let language = storage.get('vivi-survey-language') || (/zh-(tw|hk|mo)|hant/.test(browserLanguage) ? 'zh-TW' : browserLanguage.startsWith('zh') ? 'zh-CN' : 'en');
   if (!copy[language]) language = 'en';
   let kind = 'welcome', step = 0, busy = false, finished = false, status = '';
+  let directNote = false;
   let resumePrompted = false, welcomeDismissed = false, returnFocus = null;
   const answers = { role: null, name: '', chat: null, rating: '', message: '' };
   const panel = document.createElement('aside');
@@ -55,31 +56,54 @@
     const progress = finished ? 100 : step * 50;
     panel.innerHTML = `<div class="survey-header"><div class="survey-languages" role="group" aria-label="${t.language}">${[['zh-CN','简'],['zh-TW','繁'],['en','EN']].map(([id,label]) => `<button type="button" data-language="${id}" aria-pressed="${language === id}">${label}</button>`).join('')}</div><button type="button" data-action="close" aria-label="${t.close}">×</button></div>
       <div class="survey-track" style="--progress:${progress}%" role="progressbar" aria-label="${t.progress}" aria-valuemin="0" aria-valuemax="2" aria-valuenow="${finished ? 2 : step}"><div class="survey-track-fill"></div><div class="survey-dog running">${dog}</div></div><div class="survey-step">${finished ? 2 : step} / 2</div>
-      <h2 id="survey-title" tabindex="-1">${finished ? t.thanks : kind === 'welcome' ? t.hello : t.resume}</h2><div id="survey-content"></div><p class="survey-status" role="status" aria-live="polite"></p>`;
+      <h2 id="survey-title" tabindex="-1">${finished ? t.thanks : kind === 'welcome' ? t.hello : directNote ? t.feedback : t.resume}</h2><div id="survey-content"></div><p class="survey-status" role="status" aria-live="polite"></p>`;
+    if (directNote) panel.querySelectorAll('.survey-track, .survey-step').forEach(el => el.remove());
     const content = panel.querySelector('#survey-content');
     if (finished) content.innerHTML = `<button type="button" data-action="close">${t.done}</button>`;
     else if (step === 0) {
       content.innerHTML = `<p>${kind === 'welcome' ? t.who : t.chat}</p><div class="survey-options">${(kind === 'welcome' ? t.roles : [t.yes,t.later]).map((label,i) => `<button type="button" data-choice="${i}">${label}</button>`).join('')}</div><button type="button" data-action="close">${t.skip}</button>`;
     } else {
       content.innerHTML = `<form id="vivi-survey-form"><div id="survey-fields"></div><p class="survey-privacy">${t.privacy}</p><div class="survey-actions"><button type="button" data-action="back">${t.back}</button><button type="submit" class="survey-primary">${kind === 'welcome' ? t.send : t.submit}</button></div></form>`;
+      if (directNote) content.querySelector('[data-action="back"]').remove();
       const fields = content.querySelector('#survey-fields');
       if (kind === 'welcome') {
         fields.innerHTML = `<label for="survey-name">${t.prompts[answers.role]}</label><input id="survey-name" name="visitor_name" type="text" maxlength="120" placeholder="${t.optional}"><p class="survey-muted">${t.optional}</p>`;
         fields.querySelector('input').value = answers.name;
       } else {
-        fields.innerHTML = `${answers.chat === 'yes' ? `<div class="survey-contacts"><a href="mailto:26124419g@connect.polyu.hk">${t.email}</a><br>26124419g@connect.polyu.hk<br>WeChat: <b>13996004138</b><br><button type="button" data-action="copy">${t.wechat}</button></div>` : ''}<p>${t.rating}</p><fieldset class="survey-stars"><legend>${t.stars}</legend>${[1,2,3,4,5].map(n => `<label><input type="radio" name="rating" value="${n}" aria-label="${n} ${t.star}" ${Number(answers.rating) === n ? 'checked' : ''}><span class="${n <= Number(answers.rating) ? 'filled' : ''}" aria-hidden="true">${n <= Number(answers.rating) ? '★' : '☆'}</span></label>`).join('')}</fieldset><p id="survey-score" class="survey-muted">${answers.rating ? t.scores[Number(answers.rating)-1] : ''}</p><label for="survey-message">${t.message}</label><textarea id="survey-message" name="message" maxlength="1200" placeholder="${t.placeholder}"></textarea>`;
-        fields.querySelector('textarea').value = answers.message;
+        fields.innerHTML = `${!directNote && answers.chat === 'yes' ? `<div class="survey-contacts"><a href="mailto:26124419g@connect.polyu.hk">${t.email}</a><br>26124419g@connect.polyu.hk<br>WeChat: <b>13996004138</b><br><button type="button" data-action="copy">${t.wechat}</button></div>` : ''}<p>${t.rating}</p><fieldset class="survey-stars"><legend>${t.stars}</legend>${[1,2,3,4,5].map(n => `<label><input type="radio" name="rating" value="${n}" aria-label="${n} ${t.star}" ${Number(answers.rating) === n ? 'checked' : ''}><span class="${n <= Number(answers.rating) ? 'filled' : ''}" aria-hidden="true">${n <= Number(answers.rating) ? '★' : '☆'}</span></label>`).join('')}</fieldset><p id="survey-score" class="survey-muted">${answers.rating ? t.scores[Number(answers.rating)-1] : ''}</p><label for="survey-message">${t.message}</label><textarea id="survey-message" name="message" maxlength="1200" placeholder="${t.placeholder}"></textarea>`;
+        const message = fields.querySelector('textarea');
+        message.value = answers.message;
+        if (directNote) {
+          fields.prepend(message);
+          fields.prepend(fields.querySelector('label[for="survey-message"]'));
+          message.placeholder = t.feedback;
+        }
       }
     }
-    panel.querySelector('.survey-status').textContent = status;
-    if (focus) panel.querySelector('#survey-title').focus({preventScroll:true});
+    const notice = panel.querySelector('.survey-status');
+    notice.textContent = status;
+    if (!finished && (directNote || status === t.error)) {
+      const mail = document.createElement('a');
+      mail.style.overflowWrap = 'anywhere';
+      mail.textContent = t.email + ' · 26124419g@connect.polyu.hk';
+      mail.href = 'mailto:26124419g@connect.polyu.hk';
+      mail.onclick = () => {
+        const body = kind === 'welcome' ? answers.name : answers.message;
+        mail.href = 'mailto:26124419g@connect.polyu.hk?subject=Vivi%20portfolio&body=' + encodeURIComponent(body);
+      };
+      notice.after(mail);
+    }
+    if (status === t.error) panel.scrollTop = panel.scrollHeight;
+    if (focus && status !== t.error) panel.querySelector('#survey-title').focus({preventScroll:true});
   }
-  function open(type, focus = false) {
-    kind = type; step = 0; finished = false; status = ''; returnFocus = document.activeElement;
-    panel.hidden = false; launcher.hidden = true; render(focus);
+  function open(type, focus = false, direct = false) {
+    directNote = direct;
+    kind = type; step = direct ? 1 : 0; finished = false; status = ''; returnFocus = document.activeElement;
+    panel.hidden = false; launcher.hidden = true; render(focus); panel.scrollTop = 0;
   }
   function close() {
     if (busy) return;
+    if (finished) Object.assign(answers, {role:null, name:'', chat:null, rating:'', message:''});
     panel.hidden = true; launcher.hidden = false;
     if (kind === 'welcome') { welcomeDismissed = !finished; storage.set('vivi-welcome-seen','1'); }
     if (panel.contains(document.activeElement)) (returnFocus?.isConnected && returnFocus !== document.body ? returnFocus : launcher).focus();
@@ -100,7 +124,7 @@
   });
   panel.addEventListener('click', async event => {
     const button = event.target.closest('button'); if (!button || busy) return;
-    if (button.dataset.language) { language = button.dataset.language; storage.set('vivi-survey-language',language); render(); panel.querySelector(`[data-language="${language}"]`).focus(); }
+    if (button.dataset.language) { status = ''; language = button.dataset.language; storage.set('vivi-survey-language',language); render(); panel.querySelector(`[data-language="${language}"]`).focus(); }
     if (button.dataset.choice !== undefined) { if (kind === 'welcome') answers.role = Number(button.dataset.choice); else answers.chat = button.dataset.choice === '0' ? 'yes' : 'not_yet'; step = 1; status = ''; render(true); }
     if (button.dataset.action === 'back') { step = 0; status = ''; render(true); }
     if (button.dataset.action === 'close') close();
@@ -117,23 +141,25 @@
     panel.querySelectorAll('button, input, textarea').forEach(el => el.disabled = true);
     const payload = { survey: kind, language, _subject: `Vivi portfolio — ${kind === 'welcome' ? 'visitor introduction' : 'resume feedback'}` };
     if (kind === 'welcome') Object.assign(payload, { visitor_role: ['friend','hr','teacher','visitor'][answers.role], visitor_name: answers.name.trim() });
-    else Object.assign(payload, { chat_interest: answers.chat, rating: answers.rating || 'not provided', message: answers.message.trim() });
+    else Object.assign(payload, { chat_interest: directNote ? 'direct note' : answers.chat, rating: answers.rating || 'not provided', message: answers.message.trim() });
     const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(),20000);
     try {
       const response = await fetch(endpoint, { method:'POST', headers:{Accept:'application/json','Content-Type':'application/json'}, body:JSON.stringify(payload), signal:controller.signal });
       if (!response.ok) throw new Error('Submission failed');
+      if ((await response.json()).ok !== true) throw new Error('Unconfirmed submission');
       finished = true; status = ''; storage.set(kind === 'welcome' ? 'vivi-welcome-seen' : 'vivi-feedback-sent','1');
     } catch { status = copy[language].error; }
     finally { clearTimeout(timeout); busy = false; render(true); }
   });
-  launcher.addEventListener('click', () => open('resume',true));
+  launcher.addEventListener('click', () => open('resume', true, true));
   const resume = document.getElementById('resumeModal');
   function offerFeedback() {
-    if (resumePrompted || storage.get('vivi-feedback-sent')) return;
+    if (resumePrompted || storage.get('vivi-feedback-sent')) { launcher.hidden = false; return; }
     resumePrompted = true;
     setTimeout(() => {
       if (resume.classList.contains('open')) return;
-      if (!panel.hidden || welcomeDismissed) { launcher.hidden = false; return; }
+      if (!panel.hidden) return;
+      if (welcomeDismissed) { launcher.hidden = false; return; }
       open('resume');
     },800);
   }
