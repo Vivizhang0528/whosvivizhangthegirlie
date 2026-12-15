@@ -1,0 +1,6 @@
+.experience-open { cursor: zoom-in; }
+.exp-card .experience-open { align-self: flex-start; margin-top: 20px; padding: 0; border: 0; background: transparent; color: var(--blue); font: inherit; font-weight: 700; }
+.exp-poster-art .experience-open { position: absolute; top: 12px; right: 12px; z-index: 3; min-height: 44px; padding: 0 14px; border: 0; background: rgba(12, 29, 53, .78); color: white; font: inherit; font-size: 14px; }
+.exp-poster-art .experience-open:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+#experience-photo-title { min-width: 0; font-size: clamp(15px, 2vw, 22px); }
+#experience-photo-title ~ button { flex-shrink: 0; margin-left: 10px; }
